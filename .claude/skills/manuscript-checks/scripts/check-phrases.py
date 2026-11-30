@@ -69,6 +69,7 @@ def check(path, allow, bang_max):
     out = []
     items = parse(path)
     bangs, prev = 0, None
+    cited = False                        # 直前の段落に脚注があれば、続く箇条書きも出典つきとみなす
     for x in items:
         if isinstance(x, Heading):
             if EMOJI.search(x.text):
@@ -81,15 +82,18 @@ def check(path, allow, bang_max):
         elif isinstance(x, Item):
             if re.match(r'@<b>\{[^}]*\}\s*[:：]', x.raw):
                 out.append(f'{x.line}: 箇条書きの行頭が太字ラベル。箇条書きごと地の文へ戻す: {x.text[:30]}')
-            for name, w, fix in word_hits(x.text, allow, x.raw):
+            for name, w, fix in word_hits(x.text, allow, x.raw + ('@<fn>' if cited else '')):
                 out.append(f'{x.line}: {name}「{w}」→ {fix}')
         elif isinstance(x, Para):
+            cited = '@<fn>' in x.raw
             if x.text.startswith('・'):
                 out.append(f'{x.line}: 行頭の中点。箇条書き（ * ）にする: {x.text[:30]}')
             for s in sentences(x.text):
                 for name, w, fix in word_hits(s, allow, x.raw):
                     out.append(f'{x.line}: {name}「{w}」→ {fix}')
             bangs += len(re.findall(r'[！!]', x.text))
+        if isinstance(x, Heading):
+            cited = False
         prev = x
     if bangs > bang_max:
         out.append(f'全体: 本文の「！」が{bangs}か所（1章{bang_max}か所まで。方針3）')
