@@ -17,6 +17,7 @@
 | `notes/interview-brief.md` | 著者インタビュー（第1回・第2回）。体験談の一次資料。ここに無い体験を創作しない。 |
 | `notes/writer-guide.md` | 著者からの執筆指示書。トーン・各章に盛り込む内容・要ファクトチェック項目。 |
 | `notes/facility-research.md` | サ活から抽出した施設データ。第5章・第6章の一次資料。 |
+| `.claude/skills/` | 執筆・レビュー用スキル。`manuscript-checks/scripts/` に原稿の機械検査がある。 |
 | `images/` | 原稿で参照する画像。 |
 | `catalog.yml` | 章立ての唯一のソース（後述）。 |
 | `config.yml` / `style.css` | Re:VIEWの設定。 |
@@ -58,10 +59,15 @@ Gemfileの `review` のバージョンは、ビルドに使うDockerイメージ
 執筆タスクの段階に応じてスキルを使い分ける。基準はスキル側に集約してあるので、ここで重複させない。
 
 - **執筆前・執筆中** → `book-writing-policy` スキル（文体・安全記述の扱い・具体性・トーン）
+- **下書き後（0）** → `manuscript-checks` スキル（機械検査。`bash .claude/skills/manuscript-checks/scripts/check-all.sh contents/chapterXX.re`）
 - **下書き後（1）** → `readability-reviewer` スキル（読点・助詞・図表・構成のレビュー。つまずきの除去）
 - **下書き後（2）** → `page-turner-style` スキル（続きが読みたくなるか。読者を次の行へ運ぶ力）
 
-下書き後の2つは `readability-reviewer` → `page-turner-style` の順に当てる。摩擦を取ってから推進力を足す。逆順だと、引きを作った箇所を読みやすさの修正で潰す。
+下書き後は `manuscript-checks` → `readability-reviewer` → `page-turner-style` の順に当てる。測れるものを機械で先に片付け、摩擦を取ってから推進力を足す。逆順だと、引きを作った箇所を読みやすさの修正で潰す。
+
+原稿を書き換えたら、コミットの前に `check-all.sh` を流す。`check-required.py`（医師への相談の段落など本書の約束）が落ちたら、文を戻す。検査の条件は緩めない。
+
+著者から受けた指摘は、型として `manuscript-checks` の `references/ai-smell.md` と検査スクリプトへ書き足す（手順は同スキルの「検査を育てる」）。
 
 方針が衝突したときは `book-writing-policy` が常に優先する。
 
