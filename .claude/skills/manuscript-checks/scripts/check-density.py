@@ -2,7 +2,7 @@
 """原稿の文字の量を、多すぎと少なすぎの両側から測る。
 
   python3 check-density.py [contents/chapter03.re ...] [--line 38] [--para-lines 4]
-                           [--sentence 60] [--block 7] [--avg 60]
+                           [--sentence 60] [--block 7] [--block-chars 600] [--avg 60]
 
 引数を省くと catalog.yml に載っている全原稿を見る。
 行数は A5 判の紙面の1行の字数（--line。既定は38字）で数える。
@@ -11,7 +11,9 @@
 見るもの
   段落    : --para-lines 行（既定は4行＝152字）を超える段落
   文      : --sentence 字を超える文（book-writing-policy「一文は短く」）
-  かたまり: 見出し・図表・箇条書きの間に、地の文の段落が --block 個を超えて続く
+  かたまり: 見出し・図表・箇条書きの間に、地の文の段落が --block 個を超えて続き、
+            かつ合計が --block-chars 字（既定は600字。A5 で半ページほど）を超える。1文の段落を重ねる
+            短文のリズム（tadaken3-style）は、字数が少なければ当てない
   平均    : 章の段落の平均が --avg 字を超える
 #@# のコメント・脚注・ブロックの中身は数えない。
 
@@ -25,7 +27,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _review import Para, Block, parse, sentences, files_from  # noqa: E402
 
-DEFAULT = {'--line': 38, '--para-lines': 4, '--sentence': 60, '--block': 7, '--avg': 60}
+DEFAULT = {'--line': 38, '--para-lines': 4, '--sentence': 60, '--block': 7, '--block-chars': 600, '--avg': 60}
 
 
 def check(path, o):
@@ -40,15 +42,16 @@ def check(path, o):
             if len(s) > o['--sentence']:
                 hits.append(f'{p.line}: 文 {len(s)}字（{o["--sentence"]}字まで）: {s[:30]}…')
     # 地の文のかたまり
-    run, run_start = 0, 0
+    run, run_start, run_chars = 0, 0, 0
     for x in items + [Block(0, 'end')]:
         if isinstance(x, Para):
             if run == 0:
-                run_start = x.line
+                run_start, run_chars = x.line, 0
             run += 1
+            run_chars += len(x.text)
         else:
-            if run > o['--block']:
-                hits.append(f'{run_start}: 地の文が{run}段落続く（{o["--block"]}段落まで）。図表・箇条書き・見出しを挟むか、削る')
+            if run > o['--block'] and run_chars > o['--block-chars']:
+                hits.append(f'{run_start}: 地の文が{run}段落・{run_chars}字続く（{o["--block"]}段落・{o["--block-chars"]}字まで）。図表・箇条書き・見出しを挟むか、削る')
             run = 0
     avg = sum(len(p.text) for p in paras) // max(len(paras), 1)
     if avg > o['--avg']:
