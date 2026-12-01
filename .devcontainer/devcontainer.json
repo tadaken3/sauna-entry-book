@@ -24,9 +24,10 @@
     }
   },
 
+  // poppler-utils と pypdf は、ゲラの検査と赤入れの取り出し（tools/gera/）に使う。
   // Debian の chromium パッケージを入れると、Chromium が動くのに要るライブラリがそろう。
   // Vivliostyle CLI はこれか、自分で取得した Chrome のどちらかで組む。
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends chromium poppler-utils && npm ci",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends chromium poppler-utils python3-pip && pip3 install --user --break-system-packages pypdf && npm ci",
   "waitFor": "postCreateCommand",
 
   "customizations": {

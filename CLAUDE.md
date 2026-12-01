@@ -28,7 +28,7 @@
 | `parts/interview-brief.md` | 著者インタビュー（第1回・第2回）。体験談の一次資料。ここに無い体験を創作しない |
 | `parts/facility-research.md` | サ活から抽出した施設データ。第5章・第6章の一次資料 |
 | `planning/` | **企画とレビュー記録**。構成（`outline.md`）、執筆指示書（`writer-guide.md`）、作業計画（`work-plan.md`）、レビュー（`reviews/`）、赤入れ還元ログ（`redline-log.md`） |
-| `tools/` | **検査ツール**。原稿の検査（`tools/checks/`）、台本づくり（`tools/talks/`）、ネタの登録（`tools/ideas/`） |
+| `tools/` | **検査ツール**。原稿の検査（`tools/checks/`）、赤入れの取り出し（`tools/gera/`）、台本づくり（`tools/talks/`）、ネタの登録（`tools/ideas/`） |
 | `build/` | **ゲラ**。`npm run build` の出力。git には入れない |
 | `.claude/skills/` | 執筆・レビュー用スキル |
 | `.devcontainer/` / `.vscode/` | Codespaces の設定（Node.js 22 と Chromium）、エディタ設定とタスク |
@@ -81,6 +81,14 @@ main と `claude/**` への push では、GitHub Actions が検査を流して�
 3. 話題ごとに分け、行き先（その章／ほかの章／目次の改訂案／要確認／ネタ）を決めて `parts/index.md` に登録する
 4. 章に反映するときは、修正案を先に見せ、著者が「反映して」と言ってから原稿を書き換える（`planning/reviews/README.md` の二段階）
 5. 誤変換は本文にするときに文脈で直す。人名・施設名・製品名は公式の表記を確かめてから書く
+
+## ゲラを読んで赤を入れるとき
+
+著者はゲラの PDF をスマホで読み、PDF に直接赤を入れる（iPhone の「ファイル」アプリのマークアップなど）。ゲラを渡すのも、赤の入った PDF を受け取るのも `gera-review` スキルの手順で進める。
+
+- 渡すゲラは電子版。名前に日付とコミットを入れ、いつのゲラかが分かるようにする
+- 赤の場所は、紙面に刷られたページ番号（p.23）で伝え合う。紙面の番号と PDF のページ数は一致している
+- 受け取った PDF は `tools/gera/read-redline.py` で書き込みを取り出し、`planning/reviews/` に記録してから修正案を見せる。手書きは切り出した画像を見て読む
 
 ## 原稿を書く・レビューするとき
 
