@@ -62,7 +62,8 @@ main と `claude/**` への push では、GitHub Actions が検査を流して�
 | 強調 | `**…**`（全角の約物は太字の外に出す） |
 | 脚注 | 本文に `[^id]`、章末に `[^id]: 本文`（紙面ではページの下に入る） |
 | 表 | `<figure class="table" id="…">` の中に `<figcaption>表題</figcaption>` と Markdown の表 |
-| 図 | `![キャプション](../images/chapterNN/ファイル名)`（原稿のファイルからの相対パス） |
+| 写真 | `![キャプション](../images/chapterNN/ファイル名)`（原稿のファイルからの相対パス） |
+| 図解（SVG） | `@svg(chapterNN/ファイル名|キャプション)` を1行で（`.svg` は書かない）。ビルドのときに SVG を本文へ埋め込むので、図の文字も本の書体で刷られる |
 | コラム | `<div class="column">` の中に `<p class="column-title">見出し</p>` と本文 |
 | 著者向けのメモ・TODO | `<!-- … -->`（紙面には出ない） |
 

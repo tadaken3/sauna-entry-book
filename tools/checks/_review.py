@@ -128,7 +128,7 @@ def parse_md(path):
         if s.startswith(('</figure', '<figcaption', '|')):
             flush(i - 1)
             continue
-        if s.startswith('!['):
+        if s.startswith('![') or s.startswith('@svg('):
             flush(i - 1)
             out.append(Block(i, 'image'))
             continue

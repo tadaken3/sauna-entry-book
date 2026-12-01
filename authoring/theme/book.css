@@ -194,6 +194,11 @@ h1[data-chapter] ~ section figure:not(.table) > figcaption::before {
   content: "図" counter(chapter) "." counter(figure) "\3000";
 }
 
+/* ---------- 図解（SVG。@svg(…|キャプション) で埋め込む） ---------- */
+p:has(> figure.diagram) { text-indent: 0; }
+figure.diagram svg { display: block; width: 100%; height: auto; max-height: 80mm; margin: 0 auto; }
+figure.diagram svg text { font-family: var(--font-head); }
+
 /* ---------- コラム ---------- */
 div.column {
   border: 0.6pt solid var(--rule);

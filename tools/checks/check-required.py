@@ -13,7 +13,8 @@
   3. コアメッセージ「人生すべてうまくいく」は、はじめに・第1章・おわりにでだけ使う
   4. authoring/contents/ の .md がすべて authoring/vivliostyle.config.js に載っていて、載っている原稿がすべて存在する
   5. 各章の見出しの data-chapter（紙面の「第◯章」）が、vivliostyle.config.js の並び順と合っている
-  6. 原稿が参照している画像が実在する（パスは原稿のファイルからの相対。コメントの中は見ない）
+  6. 原稿が参照している画像が実在する（パスは原稿のファイルからの相対。コメントの中は見ない）。
+     図解の @svg(chapter03/set-cycle|…) は authoring/images/chapter03/set-cycle.svg を見る
 """
 import os
 import re
@@ -117,6 +118,9 @@ def main(argv):
                     continue
                 if not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(f), src))):
                     errs.append(f'{f}:{i}: 画像が見つからない（{src}）。原稿のファイルからの相対パスで書く（../images/…）')
+            for name in re.findall(r'^@svg\(([\w/-]+)\|', line):
+                if not os.path.exists(os.path.join('authoring', 'images', name + '.svg')):
+                    errs.append(f'{f}:{i}: 図解が見つからない（authoring/images/{name}.svg）')
 
     for e in errs:
         print(e)
