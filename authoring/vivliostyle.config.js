@@ -39,11 +39,11 @@ module.exports = {
     'authoring/contents/preface.md',
     { rel: 'contents', pageBreakBefore: 'right' },
     'authoring/contents/chapter01.md',
-    'authoring/contents/chapter02.md',
-    'authoring/contents/chapter03.md',
-    'authoring/contents/chapter04.md',
-    'authoring/contents/chapter05.md',
-    'authoring/contents/chapter06.md',
+    'authoring/contents/chapter06.md',   // 第2章 サウナ駆動開発（2026-12-01 に第6章から移した。ファイル名は変えない）
+    'authoring/contents/chapter02.md',   // 第3章 安全にサウナを楽しむために
+    'authoring/contents/chapter03.md',   // 第4章 まずは身体ひとつで行ってみる
+    'authoring/contents/chapter04.md',   // 第5章 サウナイキタイで次の一軒を探す
+    'authoring/contents/chapter05.md',   // 第6章 私が通っているサウナ
     'authoring/contents/chapter07.md',
     'authoring/contents/chapter08.md',
     'authoring/contents/appendix-checklist.md',

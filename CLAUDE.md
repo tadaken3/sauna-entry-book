@@ -26,7 +26,7 @@
 | `parts/ideas/` | ネタ（1件1ファイル）。「ネタ登録して」で `idea-register` スキルが登録する |
 | `parts/index.md` | 素材の索引（状態・反映先） |
 | `parts/interview-brief.md` | 著者インタビュー（第1回・第2回）。体験談の一次資料。ここに無い体験を創作しない |
-| `parts/facility-research.md` | サ活から抽出した施設データ。第5章・第6章の一次資料 |
+| `parts/facility-research.md` | サ活から抽出した施設データ。第6章（施設）・第2章（サウナ駆動開発）の一次資料 |
 | `planning/` | **企画とレビュー記録**。構成（`outline.md`）、執筆指示書（`writer-guide.md`）、作業計画（`work-plan.md`）、レビュー（`reviews/`）、赤入れ還元ログ（`redline-log.md`） |
 | `tools/` | **検査ツール**。原稿の検査（`tools/checks/`）、赤入れの取り出し（`tools/gera/`）、台本づくり（`tools/talks/`）、ネタの登録（`tools/ideas/`） |
 | `build/` | **ゲラ**。`npm run build` の出力。git には入れない |
