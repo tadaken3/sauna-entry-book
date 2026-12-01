@@ -1,49 +1,40 @@
 {
   "version": "2.0.0",
-  // どのタスクもDev Container（Codespaces）の中で実行する前提。
-  // ローカルのmacOSにはuplatexが無いため、PDFビルドはコンテナ外では失敗する。
+  // Codespaces でもローカルでも、npm install のあとなら動く。
   "tasks": [
     {
-      "label": "記法チェック（開いている.reファイル）",
+      "label": "ゲラを組む（電子版）",
       "type": "shell",
-      "command": "bundle exec review-compile --target=latex ${fileBasename} > /dev/null",
-      "problemMatcher": [],
-      "presentation": { "reveal": "always", "panel": "shared" },
-      "detail": "contents/ の .re を開いた状態で実行する。記法エラーだけを素早く確認する。"
-    },
-    {
-      "label": "EPUBをビルド",
-      "type": "shell",
-      "command": "bundle exec review-epubmaker config.yml",
-      "group": "build",
-      "problemMatcher": [],
-      "presentation": { "reveal": "always", "panel": "shared" },
-      "detail": "sauna-entry-book.epub を生成する。執筆中の確認用。"
-    },
-    {
-      "label": "PDFをビルド",
-      "type": "shell",
-      "command": "bundle exec review-pdfmaker config.yml",
+      "command": "npm run build",
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": [],
       "presentation": { "reveal": "always", "panel": "shared" },
-      "detail": "sauna-entry-book.pdf を生成する。組版崩れの確認はこちら。"
+      "detail": "build/sauna-entry-book.pdf を生成する。表紙つき。"
     },
     {
-      "label": "HTMLプレビュー（ポート8000）",
+      "label": "ゲラを組む（印刷用）",
       "type": "shell",
-      "command": "bundle exec review-webmaker config.yml && ruby -run -e httpd webroot -p 8000",
-      "problemMatcher": [],
-      "presentation": { "reveal": "always", "panel": "dedicated" },
-      "detail": "全章をHTML化してローカルサーバで配信する。停止はCtrl+C。"
-    },
-    {
-      "label": "生成物をクリーン",
-      "type": "shell",
-      "command": "bundle exec rake clean",
+      "command": "npm run build:print",
+      "group": "build",
       "problemMatcher": [],
       "presentation": { "reveal": "always", "panel": "shared" },
-      "detail": "PDF/EPUB/中間ディレクトリを削除する。ビルドがおかしくなったときに。"
+      "detail": "build/sauna-entry-book-print.pdf を生成する。表紙なし・トンボと塗り足しつき。"
+    },
+    {
+      "label": "プレビュー（ブラウザで紙面を見る）",
+      "type": "shell",
+      "command": "npm run preview",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "detail": "原稿を保存するたびに紙面が更新される。停止はCtrl+C。"
+    },
+    {
+      "label": "原稿を検査",
+      "type": "shell",
+      "command": "npm run check",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "detail": "manuscript-checks の検査をまとめて流す。"
     }
   ]
 }

@@ -1,47 +1,40 @@
 // GitHub Codespaces / VS Code Dev Containers 用の設定。
-// ベースイメージはPDFビルドに使う vvakame/review:5.9 と同じものを使う。
-// uplatex・日本語フォント・Re:VIEW 5.9.0 が同梱されているので、
-// Codespace の中では docker run を挟まずに review-pdfmaker が直接動く。
-// イメージのタグを上げるときは Gemfile と .github/workflows/build.yml も同時に上げる。
+// Node.js 22 のイメージに、Vivliostyle（Chromium で組版する）が動くための
+// システムライブラリを足す。書体は npm の @fontsource から読むので、OS の書体には頼らない。
 {
-  "name": "sauna-entry-book (Re:VIEW 5.9)",
-  "image": "vvakame/review:5.9",
+  "name": "sauna-entry-book (Vivliostyle)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
 
-  // イメージにgh CLIは入っていないので、Codespaceから使えるように足す。
-  // claude-code はAnthropic公式のfeature。CLIのグローバルインストールに加えて
-  // VS Code拡張（anthropic.claude-code）も入る。イメージにNode 20が同梱されて
-  // いるので、実体は npm install -g @anthropic-ai/claude-code だけで済む。
+  // claude-code はAnthropic公式のfeature。CLIとVS Code拡張（anthropic.claude-code）が入る。
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   },
 
-  // ベースイメージにvscodeユーザーがなく、gemもroot配下にインストールされている。
-  // rootのまま使うほうが bundle install / review-pdfmaker がそのまま通る。
-  "remoteUser": "root",
-
   "containerEnv": {
     "TZ": "Asia/Tokyo"
   },
 
-  // review-webmaker で生成したHTMLをプレビューするときに使う。
-  "forwardPorts": [8000],
+  // vivliostyle preview の配信ポート
+  "forwardPorts": [13000],
   "portsAttributes": {
-    "8000": {
-      "label": "Re:VIEW HTMLプレビュー",
+    "13000": {
+      "label": "Vivliostyle プレビュー",
       "onAutoForward": "notify"
     }
   },
 
-  // bundle exec を使えるようにしておく（gem自体はイメージに同梱済みなので短時間で終わる）。
-  "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && bundle install",
+  // poppler-utils と pypdf は、ゲラの検査と赤入れの取り出し（tools/gera/）に使う。
+  // Debian の chromium パッケージを入れると、Chromium が動くのに要るライブラリがそろう。
+  // Vivliostyle CLI はこれか、自分で取得した Chrome のどちらかで組む。
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends chromium poppler-utils python3-pip && pip3 install --user --break-system-packages pypdf && npm ci",
   "waitFor": "postCreateCommand",
 
   "customizations": {
     "vscode": {
       "extensions": [
-        "atsushieno.language-review",
-        "redhat.vscode-yaml"
+        "vivliostyle.vivliostyle-vscode-extension",
+        "anthropic.claude-code"
       ]
     }
   }

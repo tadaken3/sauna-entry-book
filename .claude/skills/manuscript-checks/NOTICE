@@ -1,0 +1,16 @@
+manuscript-checks（『サウナ駆動開発』原稿用）
+
+このディレクトリの検査スクリプトと references/ai-smell.md は、次の作品をもとに改変したものです。
+
+  minorun-blog-skill
+  https://github.com/minorun365/minorun-blog-skill
+  Copyright 2026 Minoru Onda
+  Licensed under the Apache License, Version 2.0（同梱の LICENSE を参照）
+
+改変の内容
+  - 本書の原稿（Vivliostyle 用の Markdown・VFM）を読むようにした（scripts/_review.py を追加）
+  - 行数の基準を、スマホ1行25字から A5 判の1行38字に置き換えた
+  - 語の一覧から本書の方針とぶつかる語を外し、book-writing-policy の語を足した
+  - 本書の約束を確かめる check-required.py と、まとめて流す check-all.sh を追加した
+  - 図（HTML）の検査・Qiita の記法・作者個人の語り口（voice.md）は持ち込んでいない
+各スクリプトの先頭のコメントにも、元の版からの変更点を書いています。

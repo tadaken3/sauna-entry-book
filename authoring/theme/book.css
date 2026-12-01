@@ -1,0 +1,295 @@
+/*
+ * サウナ駆動開発 紙面スタイル
+ *
+ * Re:VIEW（review-jsbook, A5, 10pt）で組んでいた紙面を CSS で再現したもの。
+ * 寸法の出どころ: jsbook の A5 判の初期値（本文 10pt・行送り 16pt・約33字×29行）。
+ * 書体は @fontsource の Noto Serif JP / Noto Sans JP を使う（TrueType 形式で埋め込まれる。
+ * システムの .otf/.ttc の Noto CJK だと Type 3 で埋め込まれ、印刷所に嫌われる）。
+ */
+@import url("../../node_modules/@fontsource/noto-serif-jp/400.css");
+@import url("../../node_modules/@fontsource/noto-serif-jp/700.css");
+@import url("../../node_modules/@fontsource/noto-sans-jp/400.css");
+@import url("../../node_modules/@fontsource/noto-sans-jp/700.css");
+/* JP 版に無いギリシャ文字など（「講談社+α文庫」の α）を受ける。無いとシステムの書体が Type 3 で入る */
+@import url("../../node_modules/@fontsource/noto-serif/400.css");
+@import url("../../node_modules/@fontsource/noto-serif/700.css");
+@import url("../../node_modules/@fontsource/noto-sans/400.css");
+@import url("../../node_modules/@fontsource/noto-sans/700.css");
+
+:root {
+  --font-body: "Noto Serif JP", "Noto Serif", serif;
+  --font-head: "Noto Sans JP", "Noto Sans", sans-serif;
+  --fs: 9.6pt;          /* jsbook 10pt の和文の字送り（10pt × 0.962） */
+  --lh: 16pt;           /* 行送り */
+  --zw: 9.6pt;          /* 全角1字 */
+  --ink: #000;
+  --rule: #000;
+  --shade: #ededed;
+}
+
+/* ---------- 版面 ---------- */
+@page {
+  size: A5;
+  margin-top: 22mm;
+  margin-bottom: 22mm;
+  margin-inside: 18mm;   /* ノド */
+  margin-outside: 18mm;  /* 小口 */
+  @bottom-center {
+    content: counter(page);
+    font-family: var(--font-body);
+    font-size: 8.5pt;
+  }
+}
+/* 柱: 左ページに章名、右ページに節名（Re:VIEW の review-custom.sty と同じ出し分け） */
+@page :left {
+  @top-left {
+    content: string(chapter-title, first);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 8pt;
+    vertical-align: bottom;
+    padding-bottom: 3mm;
+  }
+}
+@page :right {
+  @top-right {
+    content: string(section-title, first);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 8pt;
+    vertical-align: bottom;
+    padding-bottom: 3mm;
+  }
+}
+/* 章の最初のページ・表紙・大扉・目次・奥付には柱もノンブルも出さない */
+@page :first { @top-left { content: none; } @top-right { content: none; } }
+@page :nth(1) { @top-left { content: none; } @top-right { content: none; } }
+@page cover-page { margin: 0; @bottom-center { content: none; } }
+@page bare { @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+
+html {
+  font-family: var(--font-body);
+  font-size: var(--fs);
+  line-height: var(--lh);
+  color: var(--ink);
+  text-align: justify;
+  line-break: strict;
+  hanging-punctuation: allow-end;
+  widows: 2;
+  orphans: 2;
+}
+body { margin: 0; }
+
+p { margin: 0; text-indent: 1em; }
+/* 段落の間は空けない（Re:VIEW と同じく字下げで区切る） */
+
+strong { font-family: var(--font-head); font-weight: 700; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- 章 ---------- */
+h1 {
+  break-before: right;
+  string-set: chapter-title content(text);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 18pt;
+  line-height: 1.4;
+  margin: 12mm 0 calc(var(--lh) * 2);
+  padding-bottom: 3mm;
+  border-bottom: 0.6pt solid var(--rule);
+  text-indent: 0;
+}
+h1[data-chapter]::before {
+  display: block;
+  font-size: 11pt;
+  margin-bottom: 2mm;
+  content: "第" counter(chapter) "章";
+}
+/* 付録は「付録A」 */
+h1[data-chapter="A"]::before, h1[data-chapter="B"]::before, h1[data-chapter="C"]::before {
+  content: "付録" counter(chapter, upper-alpha);
+}
+h1[data-chapter="1"] { counter-reset: chapter 1 section figure table; }
+h1[data-chapter="2"] { counter-reset: chapter 2 section figure table; }
+h1[data-chapter="3"] { counter-reset: chapter 3 section figure table; }
+h1[data-chapter="4"] { counter-reset: chapter 4 section figure table; }
+h1[data-chapter="5"] { counter-reset: chapter 5 section figure table; }
+h1[data-chapter="6"] { counter-reset: chapter 6 section figure table; }
+h1[data-chapter="7"] { counter-reset: chapter 7 section figure table; }
+h1[data-chapter="8"] { counter-reset: chapter 8 section figure table; }
+h1[data-chapter="9"] { counter-reset: chapter 9 section figure table; }
+h1[data-chapter="A"] { counter-reset: chapter 1 section figure table; }
+h1[data-chapter="B"] { counter-reset: chapter 2 section figure table; }
+h1[data-chapter="C"] { counter-reset: chapter 3 section figure table; }
+:root.appendix { --appendix: 1; }
+
+/* ---------- 節・項 ---------- */
+h2 {
+  string-set: section-title content(text);
+  counter-increment: section;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 12pt;
+  line-height: 1.5;
+  margin: calc(var(--lh) * 1.5) 0 calc(var(--lh) * 0.75);
+  break-after: avoid;
+  text-indent: 0;
+}
+h1[data-chapter] ~ section h2::before {
+  content: counter(chapter) "." counter(section) "\3000";
+}
+h1[data-chapter="A"] ~ section h2::before,
+h1[data-chapter="B"] ~ section h2::before,
+h1[data-chapter="C"] ~ section h2::before {
+  content: counter(chapter, upper-alpha) "." counter(section) "\3000";
+}
+h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 10pt;
+  margin: var(--lh) 0 calc(var(--lh) * 0.5);
+  break-after: avoid;
+  text-indent: 0;
+}
+h3::before { content: "■ "; }
+
+/* ---------- 箇条書き ---------- */
+ul, ol { margin: calc(var(--lh) * 0.5) 0; padding-left: 2em; }
+li { margin: 0; }
+li > p { text-indent: 0; }
+
+/* ---------- 表 ---------- */
+figure { margin: var(--lh) 0; break-inside: avoid; }
+figure.table figcaption,
+figure > figcaption {
+  font-family: var(--font-head);
+  font-size: 8.5pt;
+  text-align: center;
+  margin-bottom: 2mm;
+}
+figure.table { counter-increment: table; }
+h1[data-chapter] ~ section figure.table > figcaption::before,
+h1[data-chapter] ~ figure.table > figcaption::before {
+  content: "表" counter(chapter) "." counter(table) "\3000";
+}
+table {
+  border-collapse: collapse;
+  margin: 0 auto;
+  font-size: 8.5pt;
+  line-height: 1.5;
+}
+th, td {
+  border: 0.4pt solid var(--rule);
+  padding: 1mm 2mm;
+  text-align: left;
+  vertical-align: top;
+}
+thead th { background: var(--shade); font-family: var(--font-head); font-weight: 700; }
+
+/* ---------- 図 ---------- */
+figure:not(.table) { counter-increment: figure; text-align: center; }
+figure img { max-width: 100%; max-height: 70mm; }
+figure:not(.table) > figcaption { margin-top: 2mm; margin-bottom: 0; }
+h1[data-chapter] ~ section figure:not(.table) > figcaption::before {
+  content: "図" counter(chapter) "." counter(figure) "\3000";
+}
+
+/* ---------- 図解（SVG。@svg(…|キャプション) で埋め込む） ---------- */
+p:has(> figure.diagram) { text-indent: 0; }
+figure.diagram svg { display: block; width: 100%; height: auto; max-height: 80mm; margin: 0 auto; }
+figure.diagram svg text { font-family: var(--font-head); }
+
+/* ---------- コラム ---------- */
+div.column {
+  border: 0.6pt solid var(--rule);
+  padding: 3mm 4mm;
+  margin: var(--lh) 0;
+  font-size: 9pt;
+  break-inside: avoid;
+}
+div.column > p.column-title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  text-indent: 0;
+  margin-bottom: 2mm;
+}
+div.column > p.column-title::before { content: "コラム："; }
+
+/* ---------- 脚注（ページの下に置く） ---------- */
+span.footnote {
+  float: footnote;
+  overflow-wrap: anywhere;
+  font-size: 7.5pt;
+  line-height: 1.5;
+  text-indent: 0;
+  text-align: left;
+}
+::footnote-call {
+  content: "*" counter(footnote);
+  font-size: 65%;
+  vertical-align: super;
+  line-height: 0;
+}
+::footnote-marker { content: "*" counter(footnote) "\2002"; }
+@page { @footnote { border-top: 0.4pt solid var(--rule); padding-top: 1.5mm; margin-top: 3mm; } }
+
+/* ---------- 目次（Vivliostyle が生成する nav） ---------- */
+nav#toc, nav[role="doc-toc"] { page: bare; }
+nav[role="doc-toc"] h2,
+:root:has(nav[role="doc-toc"]) h1 {
+  font-family: var(--font-head);
+  font-size: 18pt;
+  margin: 12mm 0 calc(var(--lh) * 2);
+  break-before: auto;
+  string-set: none;
+}
+nav[role="doc-toc"] ol { list-style: none; padding: 0; margin: 0; counter-reset: toc-sec; }
+nav[role="doc-toc"] > ol { counter-reset: toc-ch toc-app; }
+nav[role="doc-toc"] > ol > li {
+  margin-top: calc(var(--lh) * 0.6);
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+nav[role="doc-toc"] > ol > li > ol > li { font-family: var(--font-body); font-weight: 400; padding-left: 2.5em; }
+nav[role="doc-toc"] a { display: flex; }
+nav[role="doc-toc"] a::after {
+  content: target-counter(attr(href url), page);
+  margin-left: auto;
+  padding-left: 1em;
+}
+/* 大扉と奥付は目次に載せない */
+nav[role="doc-toc"] li:has(> a[href^="authoring/contents/titlepage"]),
+nav[role="doc-toc"] li:has(> a[href^="authoring/contents/colophon"]) { display: none; }
+/* 章番号・節番号（ドットリーダーは付けない。Re:VIEW 版と同じ） */
+nav[role="doc-toc"] > ol > li > a[href^="authoring/contents/chapter"]::before {
+  counter-increment: toc-ch;
+  content: "第" counter(toc-ch) "章\3000";
+}
+nav[role="doc-toc"] > ol > li > a[href^="authoring/contents/appendix"]::before {
+  counter-increment: toc-app;
+  content: "付録" counter(toc-app, upper-alpha) "\3000";
+}
+nav[role="doc-toc"] > ol > li:has(> a[href^="authoring/contents/chapter"]) > ol > li > a::before {
+  counter-increment: toc-sec;
+  content: counter(toc-ch) "." counter(toc-sec) "\3000";
+}
+nav[role="doc-toc"] > ol > li:has(> a[href^="authoring/contents/appendix"]) > ol > li > a::before {
+  counter-increment: toc-sec;
+  content: counter(toc-app, upper-alpha) "." counter(toc-sec) "\3000";
+}
+
+/* ---------- 表紙・大扉・奥付 ---------- */
+:root.titlepage body, :root.colophon body { page: bare; }
+div.titlepage { text-align: center; padding-top: 50mm; }
+div.titlepage p { text-indent: 0; }
+.book-title { font-family: var(--font-head); font-weight: 700; font-size: 24pt; line-height: 1.3; }
+.book-subtitle { font-family: var(--font-head); font-size: 12pt; margin-top: 6mm; }
+.book-author { font-size: 11pt; margin-top: 40mm; }
+
+:root.colophon body { break-before: left; }
+div.colophon { position: absolute; bottom: 0; left: 0; right: 0; }
+div.colophon p { text-indent: 0; }
+.colophon-title { font-family: var(--font-head); font-weight: 700; font-size: 11pt; line-height: 1.5; padding-bottom: 2mm; border-bottom: 0.6pt solid var(--rule); margin-bottom: 3mm; }
+div.colophon table { margin: 0; font-size: 8.5pt; }
+div.colophon th, div.colophon td { border: none; padding: 0.5mm 4mm 0.5mm 0; }
+.rights { margin-top: 3mm; font-size: 8.5pt; }

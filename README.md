@@ -1,6 +1,6 @@
 # サウナ駆動開発 ── エンジニアのためのサウナ入門
 
-技術書典21での頒布を目指す、サウナ入門書のRe:VIEW原稿リポジトリ。
+技術書典22での頒布を目指す、サウナ入門書の原稿リポジトリ。Vivliostyle（CSS 組版）で組んでいます。
 
 ## 本書のゴール
 
@@ -37,70 +37,38 @@
 
 | ファイル / ディレクトリ | 役割 |
 |---|---|
-| `catalog.yml` | 章立ての定義（章を追加したらここに登録する） |
-| `config.yml` | Re:VIEWのメタデータ・出力設定 |
-| `contents/*.re` | 本文（Re:VIEW記法） |
-| `notes/` | 章立てメモ・タイトル案・作業計画 |
-| `images/` | 図版・写真 |
-| `sty/` | PDF出力用LaTeXスタイル（Re:VIEW upstream） |
-| `style.css` | EPUB用CSS |
-| `review-docs/` | Re:VIEW公式ドキュメント（記法リファレンス） |
-| `.claude/skills/` | Claude Code用スキル（執筆方針、読みやすさレビュー、文体ガイド） |
+| `authoring/` | 原稿（`contents/*.md`）、紙面のスタイル（`theme/book.css`）、画像（`images/`）、組版の設定（`vivliostyle.config.js`） |
+| `parts/` | 素材データベース（喋ったトークの文字起こし・台本・ネタ・インタビュー） |
+| `planning/` | 構成・執筆指示書・作業計画・レビュー記録・赤入れ還元ログ |
+| `tools/` | 原稿の検査ツール・台本づくり |
+| `build/` | ゲラ（`npm run build` の出力。git には入れない） |
+| `.claude/skills/` | Claude Code用スキル（執筆方針、検査、読みやすさレビュー、文体ガイド） |
 | `.devcontainer/` | Codespaces / Dev Containers の設定 |
-| `.vscode/` | エディタ設定・推奨拡張・ビルドタスク |
+| `.vscode/` | エディタ設定・推奨拡張・タスク |
+
+## ゲラを組む
+
+Node.js 22 があれば、手元でもCodespacesでも同じコマンドで組めます。
+
+```sh
+npm install
+npm run build          # build/sauna-entry-book.pdf（電子版・表紙つき）
+npm run build:print    # build/sauna-entry-book-print.pdf（印刷用・トンボつき）
+npm run preview        # ブラウザで紙面を見ながら書く
+npm run check          # 原稿の検査
+```
+
+VS Codeのタスク（`Cmd/Ctrl+Shift+P` → **Tasks: Run Task**）からも同じことができます。
 
 ## GitHub Codespaces で書く
 
-このリポジトリは Codespaces（Dev Containers）に対応しています。手元にDockerやTeX環境を用意しなくても、ブラウザだけでPDFまでビルドできます。
+GitHubのリポジトリページから **Code → Codespaces → Create codespace on main** を選ぶと、Node.js 22 と Chromium の入った環境が開きます。作成時に `npm ci` まで済むので、そのまま `npm run build` で組めます。ローカルのVS Codeでも、Dev Containers拡張を入れて「Reopen in Container」で同じ環境が開きます。
 
-GitHubのリポジトリページから **Code → Codespaces → Create codespace on main** を選ぶだけです。ローカルのVS Codeでも、Dev Containers拡張を入れて「Reopen in Container」で同じ環境が開きます。
+Claude Code CLI と VS Code拡張は、Anthropic公式のDev Container Feature（`ghcr.io/anthropics/devcontainer-features/claude-code`）で自動インストールされます。ターミナルで `claude` と打てば起動し、`.claude/skills/` の執筆スキルもそのまま使えます。Codespaceを作り直すたびにサインインし直したくない場合は、GitHubの **Settings → Codespaces → Secrets** に `CLAUDE_CODE_OAUTH_TOKEN` を登録しておくと、認証済みで起動します。トークンは手元で `claude setup-token` を実行すると取得できます。
 
-コンテナはPDFビルドに使うのと同じ [`vvakame/review:5.9`](https://hub.docker.com/r/vvakame/review) イメージです。`uplatex`・日本語フォント・Re:VIEW 5.9.0 が同梱されているので、Codespaceの中では `docker run` を挟まずにビルドコマンドがそのまま動きます。
+## CI
 
-```sh
-review-pdfmaker config.yml     # または bundle exec review-pdfmaker config.yml
-review-epubmaker config.yml
-```
-
-VS Codeのタスク（`Cmd/Ctrl+Shift+P` → **Tasks: Run Task**）も用意しています。
-
-| タスク | 内容 |
-|---|---|
-| 記法チェック（開いている.reファイル） | 編集中の章だけコンパイルして記法エラーを見る |
-| PDFをビルド | `sauna-entry-book.pdf` を生成（デフォルトのビルドタスク） |
-| EPUBをビルド | `sauna-entry-book.epub` を生成 |
-| HTMLプレビュー（ポート8000） | 全章をHTML化してブラウザで読む |
-| 生成物をクリーン | PDF/EPUB/中間ディレクトリを削除 |
-
-### Codespace の中の Claude Code
-
-Claude Code CLI と VS Code拡張は、Anthropic公式のDev Container Feature（`ghcr.io/anthropics/devcontainer-features/claude-code`）で自動インストールされます。ターミナルで `claude` と打てば起動し、`.claude/skills/` の執筆スキルもそのまま使えます。
-
-初回はブラウザでのサインインを求められます。Codespaceを作り直すたびにサインインし直したくない場合は、GitHubの **Settings → Codespaces → Secrets** に `CLAUDE_CODE_OAUTH_TOKEN` を登録しておくと、環境変数として渡されて認証済みで起動します。トークンは手元で `claude setup-token` を実行すると取得できます（GitHub Actions用に登録するものと同じトークンです）。
-
-なお、このコンテナはrootで動くため `--dangerously-skip-permissions` は使えません（CLI側がrootでの実行を拒否します）。確認の手間を減らしたいときは auto mode を使ってください。
-
-TeX Live入りのイメージは数GBあるため、初回のCodespace作成には数分かかります。頻繁に作り直すなら Settings → Codespaces から prebuild を設定しておくと速くなります。
-
-設定ファイルは `.devcontainer/devcontainer.json`（コンテナ）と `.vscode/`（エディタ設定・推奨拡張・タスク）です。
-
-## ビルド（Codespacesを使わない場合）
-
-PDFは [`vvakame/review:5.9`](https://hub.docker.com/r/vvakame/review) Dockerイメージで生成します。手元のmacOSには `uplatex` がないため、PDFはDocker経由でのみ生成できます。
-
-```sh
-docker run --rm -v "$(pwd):/work" -w /work vvakame/review:5.9 review-pdfmaker config.yml
-docker run --rm -v "$(pwd):/work" -w /work vvakame/review:5.9 review-epubmaker config.yml
-```
-
-EPUBだけならDockerなしでも生成できます。執筆中の確認はこちらで十分です。
-
-```sh
-bundle install
-bundle exec review-epubmaker config.yml
-```
-
-mainへのpushおよびPRでは GitHub Actions が自動で `sauna-entry-book.pdf` / `sauna-entry-book.epub` をビルドし、artifactとして30日保管します。
+mainと `claude/**` へのpush、およびPRでは、GitHub Actions が原稿を検査し、電子版と印刷用のゲラを組んで、成果物 `book` として30日保管します。
 
 ### Claude Code のワークフロー（任意）
 
@@ -112,10 +80,10 @@ mainへのpushおよびPRでは GitHub Actions が自動で `sauna-entry-book.pd
 
 ## 執筆の進め方
 
-1. `notes/outline.md` で構成を決める
-2. `catalog.yml` に章を登録する
-3. `contents/` に本文を書く（`book-writing-policy` スキルを参照）
-4. 書き終えたら `readability-reviewer` スキルでレビューする
+1. `planning/outline.md` で構成を決める
+2. `authoring/vivliostyle.config.js` の `entry` に章を並べる
+3. `authoring/contents/` に本文を書く（`book-writing-policy` スキルを参照）
+4. 書き終えたら `manuscript-checks` → `readability-reviewer` → `page-turner-style` の順にスキルを当てる
 
 ## 著者
 

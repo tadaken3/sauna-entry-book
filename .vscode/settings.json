@@ -5,12 +5,6 @@
   "files.insertFinalNewline": true,
   "files.trimFinalNewlines": true,
   "files.trimTrailingWhitespace": true,
-  // .sty などプレーンテキスト扱いのファイルは upstream 由来のものが多いので、
-  // 保存時に自動整形して差分を増やさない。
-  "[plaintext]": {
-    "files.trimTrailingWhitespace": false,
-    "files.insertFinalNewline": false
-  },
   // Markdownは行末2スペースが強制改行の意味を持つので消さない。
   "[markdown]": {
     "files.trimTrailingWhitespace": false
@@ -31,24 +25,17 @@
   "editor.unicodeHighlight.invisibleCharacters": true,
 
   // --- 検索・エクスプローラのノイズを減らす ---
-  // ビルド生成物（.gitignore済み）は検索対象から外す。
+  // ゲラと中間ファイル（.gitignore済み）は検索対象から外す。
   "search.exclude": {
-    "sauna-entry-book": true,
-    "sauna-entry-book-pdf": true,
-    "sauna-entry-book-epub": true,
-    "sauna-entry-book-text": true,
-    "sauna-entry-book-idgxml": true,
-    "webroot": true,
-    "vendor": true,
-    "**/*.epub": true,
+    "build": true,
+    ".vivliostyle": true,
+    "node_modules": true,
     "**/*.pdf": true
   },
   "files.watcherExclude": {
-    "sauna-entry-book/**": true,
-    "sauna-entry-book-pdf/**": true,
-    "sauna-entry-book-epub/**": true,
-    "webroot/**": true,
-    "vendor/**": true
+    "build/**": true,
+    ".vivliostyle/**": true,
+    "node_modules/**": true
   },
 
   // --- YAML ---
