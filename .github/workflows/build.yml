@@ -24,7 +24,7 @@ jobs:
 
       # 本書の約束（医師への相談の段落・章番号と並び順など）が崩れていたら止める
       - name: 原稿の必須項目
-        run: python3 .claude/skills/manuscript-checks/scripts/check-required.py
+        run: python3 tools/checks/check-required.py
 
       # 語・長さ・読点の検査は、結果を残すだけでビルドは止めない
       - name: 原稿の検査
@@ -42,6 +42,15 @@ jobs:
           sudo apt-get install -y -qq poppler-utils >/dev/null
           pages=$(pdfinfo build/sauna-entry-book-print.pdf | awk '/^Pages/{print $2}')
           echo "### ゲラ（印刷用）: ${pages}ページ" >> "$GITHUB_STEP_SUMMARY"
+
+      # Type 3 の書体が混じると印刷所に嫌われる（JP 版に無い文字がシステムの書体で入ったとき）
+      - name: 書体の埋め込み
+        run: |
+          if pdffonts build/sauna-entry-book-print.pdf | grep -q 'Type 3'; then
+            pdffonts build/sauna-entry-book-print.pdf | grep 'Type 3'
+            echo "::error::Type 3 の書体が埋め込まれている。authoring/theme/book.css の書体の指定を見直す"
+            exit 1
+          fi
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4

@@ -6,25 +6,32 @@
 
 根底にあるメッセージは「サウナに入ると、人生すべてうまくいく。」。ただしこれは著者の実感を表した言葉であり、健康効果の主張ではない。扱い方は `book-writing-policy` スキルの「コアメッセージの扱い」を必ず参照する。
 
-著者インタビューの内容は `notes/interview-brief.md` にある。原稿を書くときの一次資料。ここに無い体験・数値を勝手に足さない。
+著者インタビューの内容は `parts/interview-brief.md` に、著者が喋ったトークの文字起こしは `parts/talks/dumps/` にある。どちらも原稿を書くときの一次資料。ここに無い体験・数値を勝手に足さない。
 
 ## ディレクトリ構成
 
+『人間品質で作る 商業書籍AI爆速出版術』（みのるん）の商業書籍リポジトリにならい、役目ごとに5つに分けている。
+
 | パス | 役割 |
 |---|---|
-| `contents/` | 原稿本体（`.md` ファイル。Vivliostyle の Markdown 記法 VFM）。 |
-| `vivliostyle.config.js` | 章立ての唯一のソース（後述）と、書名・判型などの設定。 |
-| `vivliostyle.print.config.js` | 印刷用の設定。上の設定から表紙を外し、トンボと塗り足しを付ける。 |
-| `theme/book.css` | 紙面のスタイル（判型・書体・柱・ノンブル・章扉・コラム・脚注・目次）。 |
-| `notes/` | 章立てアイデア・執筆メモ。本には入らない。 |
-| `notes/interview-brief.md` | 著者インタビュー（第1回・第2回）。体験談の一次資料。ここに無い体験を創作しない。 |
-| `notes/writer-guide.md` | 著者からの執筆指示書。トーン・各章に盛り込む内容・要ファクトチェック項目。 |
-| `notes/facility-research.md` | サ活から抽出した施設データ。第5章・第6章の一次資料。 |
-| `notes/work-plan.md` | 作業計画。 |
-| `.claude/skills/` | 執筆・レビュー用スキル。`manuscript-checks/scripts/` に原稿の機械検査がある。 |
-| `images/` | 原稿で参照する画像（置き方は `images/README.md`）。 |
-| `.devcontainer/` | Codespaces / Dev Containers の設定（Node.js 22 と Chromium）。 |
-| `.vscode/` | エディタ設定・推奨拡張・タスク（`Tasks: Run Task` から実行）。 |
+| `authoring/` | **原稿**。本を組むのに要るものはすべてここ |
+| `authoring/contents/` | 原稿本体（`.md` ファイル。Vivliostyle の Markdown 記法 VFM） |
+| `authoring/vivliostyle.config.js` | 章立ての唯一のソース（後述）と、書名・判型などの設定 |
+| `authoring/vivliostyle.print.config.js` | 印刷用の設定。上の設定から表紙を外し、トンボと塗り足しを付ける |
+| `authoring/theme/book.css` | 紙面のスタイル（判型・書体・柱・ノンブル・章扉・コラム・脚注・目次） |
+| `authoring/images/` | 原稿で参照する画像（置き方は `authoring/images/README.md`） |
+| `parts/` | **素材データベース**。本には入らない。使い方は `parts/README.md` |
+| `parts/talks/scripts/` | 喋る前の台本（章ごとの問い）。原稿の TODO から `tools/talks/make-scripts.py` で作る |
+| `parts/talks/dumps/` | 喋ったトークの文字起こし。**原文のまま**1本1ファイル。1文字も変えない |
+| `parts/ideas/` | ネタ（1件1ファイル） |
+| `parts/index.md` | 素材の索引（状態・反映先） |
+| `parts/interview-brief.md` | 著者インタビュー（第1回・第2回）。体験談の一次資料。ここに無い体験を創作しない |
+| `parts/facility-research.md` | サ活から抽出した施設データ。第5章・第6章の一次資料 |
+| `planning/` | **企画とレビュー記録**。構成（`outline.md`）、執筆指示書（`writer-guide.md`）、作業計画（`work-plan.md`）、レビュー（`reviews/`）、赤入れ還元ログ（`redline-log.md`） |
+| `tools/` | **検査ツール**。原稿の検査（`tools/checks/`）、台本づくり（`tools/talks/`） |
+| `build/` | **ゲラ**。`npm run build` の出力。git には入れない |
+| `.claude/skills/` | 執筆・レビュー用スキル |
+| `.devcontainer/` / `.vscode/` | Codespaces の設定（Node.js 22 と Chromium）、エディタ設定とタスク |
 
 ## ビルド（ゲラを組む）
 
@@ -55,24 +62,32 @@ main と `claude/**` への push では、GitHub Actions が検査を流して�
 | 強調 | `**…**`（全角の約物は太字の外に出す） |
 | 脚注 | 本文に `[^id]`、章末に `[^id]: 本文`（紙面ではページの下に入る） |
 | 表 | `<figure class="table" id="…">` の中に `<figcaption>表題</figcaption>` と Markdown の表 |
-| 図 | `![キャプション](images/chapterNN/ファイル名)` |
+| 図 | `![キャプション](../images/chapterNN/ファイル名)`（原稿のファイルからの相対パス） |
 | コラム | `<div class="column">` の中に `<p class="column-title">見出し</p>` と本文 |
 | 著者向けのメモ・TODO | `<!-- … -->`（紙面には出ない） |
 
 ## 章を追加・削除するとき
 
-`vivliostyle.config.js` の `entry` が章立ての唯一のソース。`contents/` に `.md` を作っただけでは本に入らない。必ず `entry` に並べる。
+`authoring/vivliostyle.config.js` の `entry` が章立ての唯一のソース。`authoring/contents/` に `.md` を作っただけでは本に入らない。必ず `entry` に並べる。
 
 章の番号は、各章の見出しの `data-chapter` が持つ（紙面の「第3章」になる）。並び順を変えたら、`data-chapter` と本文中の「第◯章」の参照も合わせて直す。食い違いは `check-required.py` が止める。
 
-構成そのものを変えるときは、先に `notes/outline.md` を更新してから `vivliostyle.config.js` と `contents/` を追従させる。
+構成そのものを変えるときは、先に `planning/outline.md` を更新してから `authoring/vivliostyle.config.js` と `authoring/contents/` を追従させる。
+
+## 喋ったトークを本文にするとき
+
+1. 著者が喋る前に、`python3 tools/talks/make-scripts.py` で台本（`parts/talks/scripts/`）を作り直しておく
+2. 文字起こしを受け取ったら、まず `parts/talks/dumps/YYYY-MM-DD-<対象>-<連番>.md` に**原文のまま**保存する（要約しない。誤変換も直さない）
+3. 話題ごとに分け、行き先（その章／ほかの章／目次の改訂案／要確認／ネタ）を決めて `parts/index.md` に登録する
+4. 章に反映するときは、修正案を先に見せ、著者が「反映して」と言ってから原稿を書き換える（`planning/reviews/README.md` の二段階）
+5. 誤変換は本文にするときに文脈で直す。人名・施設名・製品名は公式の表記を確かめてから書く
 
 ## 原稿を書く・レビューするとき
 
 執筆タスクの段階に応じてスキルを使い分ける。基準はスキル側に集約してあるので、ここで重複させない。
 
 - **執筆前・執筆中** → `book-writing-policy` スキル（文体・安全記述の扱い・具体性・トーン）
-- **下書き後（0）** → `manuscript-checks` スキル（機械検査。`bash .claude/skills/manuscript-checks/scripts/check-all.sh contents/chapterXX.md`）
+- **下書き後（0）** → `manuscript-checks` スキル（機械検査。`bash tools/checks/check-all.sh authoring/contents/chapterXX.md`）
 - **下書き後（1）** → `readability-reviewer` スキル（読点・助詞・図表・構成のレビュー。つまずきの除去）
 - **下書き後（2）** → `page-turner-style` スキル（続きが読みたくなるか。読者を次の行へ運ぶ力）
 
@@ -88,7 +103,7 @@ main と `claude/**` への push では、GitHub Actions が検査を流して�
 
 本書は医学書ではない。サウナの健康効果を断定して書かない（「自律神経が整います」「睡眠の質が上がります」は書かない）。一方で、危険を避けるための行動は曖昧にせず言い切る（「飲酒後は入らない」）。
 
-持病・服薬・妊娠中の読者に対する「医師に相談する」の一文は、`contents/chapter02.md`（安全にサウナを楽しむために）に必ず残す。原稿を書き換えるときに消さない。章番号は構成変更で動くので、参照はファイル名で持つ。これは免責ではなく、読者への行動の指示として書く。
+持病・服薬・妊娠中の読者に対する「医師に相談する」の一文は、`authoring/contents/chapter02.md`（安全にサウナを楽しむために）に必ず残す。原稿を書き換えるときに消さない。章番号は構成変更で動くので、参照はファイル名で持つ。これは免責ではなく、読者への行動の指示として書く。
 
 体験談と客観的事実は文中で見分けがつく形に書き分ける。出典を確認できない健康効果は書かない。逆に、出典を示せるものは書いてよい。著者の「サウナ・スパ健康アドバイザー」の資格は経緯として書いてよいが、医学的助言の権威付けには使わない。
 
@@ -96,7 +111,7 @@ main と `claude/**` への push では、GitHub Actions が検査を流して�
 
 ## スタイルのカスタマイズ
 
-紙面の見た目は `theme/book.css` だけで決まる。版面（`@page` の余白）、本文の文字の大きさと行送りを変えると、1行の字数が変わる。そのときは `check-density.py` の `--line`（いまは実測の33字）も合わせる。
+紙面の見た目は `authoring/theme/book.css` だけで決まる。版面（`@page` の余白）、本文の文字の大きさと行送りを変えると、1行の字数が変わる。そのときは `check-density.py` の `--line`（いまは実測の33字）も合わせる。
 
 変えたら `npm run build` でゲラを組み、紙面で確かめてからコミットする。
 
@@ -105,6 +120,6 @@ main と `claude/**` への push では、GitHub Actions が検査を流して�
 印刷所は未定。決まったら、その印刷所の条件に合わせて次を確かめる。入稿先が決まるまでは足さない。
 
 - ページ数を4の倍数にそろえる（足りない分は白ページを足す）
-- ねこのしっぽ・日光企画のように隠しノンブルが必要なら、`theme/book.css` の `@page` のノド側の余白に小さく刷る
+- ねこのしっぽ・日光企画のように隠しノンブルが必要なら、`authoring/theme/book.css` の `@page` のノド側の余白に小さく刷る
 - 1色刷りなら、画像をグレースケールに変換するか
 - フォントの埋め込み（`pdffonts` で Type 3 が無いことを確かめる）

@@ -37,12 +37,11 @@
 
 | ファイル / ディレクトリ | 役割 |
 |---|---|
-| `vivliostyle.config.js` | 章立てと書名・判型の設定（章を追加したらここに並べる） |
-| `vivliostyle.print.config.js` | 印刷用の設定（表紙なし・トンボつき） |
-| `contents/*.md` | 本文（Markdown） |
-| `theme/book.css` | 紙面のスタイル |
-| `notes/` | 章立てメモ・タイトル案・作業計画 |
-| `images/` | 図版・写真 |
+| `authoring/` | 原稿（`contents/*.md`）、紙面のスタイル（`theme/book.css`）、画像（`images/`）、組版の設定（`vivliostyle.config.js`） |
+| `parts/` | 素材データベース（喋ったトークの文字起こし・台本・ネタ・インタビュー） |
+| `planning/` | 構成・執筆指示書・作業計画・レビュー記録・赤入れ還元ログ |
+| `tools/` | 原稿の検査ツール・台本づくり |
+| `build/` | ゲラ（`npm run build` の出力。git には入れない） |
 | `.claude/skills/` | Claude Code用スキル（執筆方針、検査、読みやすさレビュー、文体ガイド） |
 | `.devcontainer/` | Codespaces / Dev Containers の設定 |
 | `.vscode/` | エディタ設定・推奨拡張・タスク |
@@ -81,9 +80,9 @@ mainと `claude/**` へのpush、およびPRでは、GitHub Actions が原稿を
 
 ## 執筆の進め方
 
-1. `notes/outline.md` で構成を決める
-2. `vivliostyle.config.js` の `entry` に章を並べる
-3. `contents/` に本文を書く（`book-writing-policy` スキルを参照）
+1. `planning/outline.md` で構成を決める
+2. `authoring/vivliostyle.config.js` の `entry` に章を並べる
+3. `authoring/contents/` に本文を書く（`book-writing-policy` スキルを参照）
 4. 書き終えたら `manuscript-checks` → `readability-reviewer` → `page-turner-style` の順にスキルを当てる
 
 ## 著者

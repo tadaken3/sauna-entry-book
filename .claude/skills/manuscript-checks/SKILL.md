@@ -1,6 +1,6 @@
 ---
 name: manuscript-checks
-description: 原稿（contents/*.md）を機械で測る検査スクリプト一式。AI が書いた文に見える語、本書の方針に反する語（煽り・出典のない健康効果・曖昧な安全表現）、段落と文の長さ、読点、見出しの形、本書の必須項目（医師への相談の段落など）を測る。原稿を書いた・直したあと、readability-reviewer の前に流す。「原稿を検査して」「チェックを流して」「AI臭さを取って」で使う。
+description: 原稿（authoring/contents/*.md）を機械で測る検査スクリプト一式。AI が書いた文に見える語、本書の方針に反する語（煽り・出典のない健康効果・曖昧な安全表現）、段落と文の長さ、読点、見出しの形、本書の必須項目（医師への相談の段落など）を測る。原稿を書いた・直したあと、readability-reviewer の前に流す。「原稿を検査して」「チェックを流して」「AI臭さを取って」で使う。
 ---
 
 # 原稿の機械検査
@@ -11,18 +11,18 @@ description: 原稿（contents/*.md）を機械で測る検査スクリプト一
 
 ## 流し方
 
-リポジトリのルートで実行します。引数を省くと `vivliostyle.config.js` に載っている全原稿を見ます。
+リポジトリのルートで実行します。引数を省くと `authoring/vivliostyle.config.js` に載っている全原稿を見ます。
 
 ```sh
-bash .claude/skills/manuscript-checks/scripts/check-all.sh                       # 全原稿
-bash .claude/skills/manuscript-checks/scripts/check-all.sh contents/chapter03.md  # 1章だけ
+bash tools/checks/check-all.sh                       # 全原稿
+bash tools/checks/check-all.sh authoring/contents/chapter03.md  # 1章だけ
 ```
 
 1本ずつ流すときは次のとおりです。各スクリプトは `--help` で基準と引数を出します。
 
 | スクリプト | 測るもの | 当たったら |
 |---|---|---|
-| `check-required.py` | 医師への相談の段落（`chapter02.md`）、資格と「医師ではない」の対、コアメッセージの使い場所、`vivliostyle.config.js` との対応、章番号（`data-chapter`）と並び順 | 終了コード 1。**文を戻す。検査の条件は緩めない** |
+| `check-required.py` | 医師への相談の段落（`chapter02.md`）、資格と「医師ではない」の対、コアメッセージの使い場所、`vivliostyle.config.js` との対応、章番号（`data-chapter`）と並び順、画像のパス | 終了コード 1。**文を戻す。検査の条件は緩めない** |
 | `check-phrases.py` | AI が書いた文に出やすい語、本書の方針に反する語、章あたりの「！」 | 終了コード 1 |
 | `check-density.py` | 段落（A5 で4行＝152字まで）、文（60字まで）、地の文の連続（7段落まで）、段落の平均 | 終了コード 1 |
 | `check-commas.py` | 1文の読点（1つまで）、読点なしの長い連なり、章全体の読点の比率 | 終了コード 1 |
@@ -55,7 +55,7 @@ bash .claude/skills/manuscript-checks/scripts/check-all.sh contents/chapter03.md
 
 数値は、元のスキルの Web 記事向けの値を、本書の判型と既存原稿に合わせて決め直しました。
 
-- 1行33字は、`theme/book.css` で組んだ A5 判の本文の1行の字数の実測です。判型や文字の大きさを変えたら `--line` を合わせる。
+- 1行33字は、`authoring/theme/book.css` で組んだ A5 判の本文の1行の字数の実測です。判型や文字の大きさを変えたら `--line` を合わせる。
 - 1文の読点1つまでは、`readability-reviewer` の基準です。
 - 「！」は章あたり3か所まで、太字は行動にだけ、は `book-writing-policy` の方針3と方針1です。
 - 段落・文・連続の上限は、執筆時点の原稿の分布（段落の中央値53字、文の中央値22字）で、上位数％だけが当たる所に置きました。

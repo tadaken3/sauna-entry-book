@@ -9,7 +9,7 @@ description: 技術書の「読みやすさ」を多角的にレビュー。文�
 
 ## このスキルを使用するタイミング
 
-- 原稿（contents/*.md）の読みやすさをチェックしたいとき
+- 原稿（authoring/contents/*.md）の読みやすさをチェックしたいとき
 - 文章・コード・図表・紙面構成の品質向上が必要なとき
 - 読者にストレスを与える表現や構成を発見・修正したいとき
 - 執筆ルールへの準拠を確認したいとき
@@ -99,7 +99,7 @@ description: 技術書の「読みやすさ」を多角的にレビュー。文�
 
 ### ステップ1: 対象ファイルの確認
 
-レビュー対象の原稿ファイル（contents/*.md）を受け取ります。
+レビュー対象の原稿ファイル（authoring/contents/*.md）を受け取ります。
 
 指定がない場合は以下を確認：
 - 「どのファイルをレビューしますか？（例: contents/chapter01.md）」
@@ -110,7 +110,7 @@ description: 技術書の「読みやすさ」を多角的にレビュー。文�
 `manuscript-checks` スキルの検査を流し、結果をレビューの材料にします。
 
 ```sh
-bash .claude/skills/manuscript-checks/scripts/check-all.sh contents/chapterXX.md
+bash tools/checks/check-all.sh authoring/contents/chapterXX.md
 ```
 
 機械で拾えた当たり（読点・文の長さ・AIっぽい語・方針に反する語）は、行番号ごとレビュー結果に取り込みます。人の目は、機械で測れない観点（表現の明確さ・図表の効果・構成の順序）に使います。
