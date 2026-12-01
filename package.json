@@ -4,8 +4,10 @@
   "description": "サウナ駆動開発 ── エンジニアのためのサウナ入門（Vivliostyle 版）",
   "scripts": {
     "build": "vivliostyle build",
-    "build:print": "vivliostyle build --crop-marks --bleed 3mm -o build/sauna-entry-book-print.pdf",
-    "preview": "vivliostyle preview"
+    "build:print": "vivliostyle build -c vivliostyle.print.config.js --crop-marks --bleed 3mm",
+    "build:all": "npm run build && npm run build:print",
+    "preview": "vivliostyle preview",
+    "check": "bash .claude/skills/manuscript-checks/scripts/check-all.sh"
   },
   "devDependencies": {
     "@fontsource/noto-sans-jp": "5.3.1",

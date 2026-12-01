@@ -1,20 +1,18 @@
-"""原稿（Markdown の .md。移行前の Re:VIEW の .re も読める）を、検査スクリプトが扱える単位に分ける共通部品。
+"""原稿（Vivliostyle 用の Markdown・VFM の .md）を、検査スクリプトが扱える単位に分ける共通部品。
 
-minorun-blog-skill（Apache-2.0, Copyright 2026 Minoru Onda）の検査スクリプトは
-Markdown を前提にしている。本書は Re:VIEW なので、その差をここで吸収する。
+minorun-blog-skill（Apache-2.0, Copyright 2026 Minoru Onda）の検査スクリプトを、
+本書の原稿の記法に合わせて読めるようにしたもの。
 
 parse(path) は次の要素を、原稿に出てくる順に返す。
 
-  Heading(line, level, text)      = / == / ===。コラムの開始も level 付きで返す
-  Para(line, end, text, raw, bolds)
-                                  地の文の段落。連続する行を1つにつなぐ
-                                  text はインライン命令を外した本文、raw は元の文字列
-  Item(line, text, raw)           箇条書き（ * / 1. / : ）の1項目
-  Block(line, kind)               //table・//image・//list などのブロック命令
-                                  （kind が image / table / indepimage / imgtable なら図表）
-  ColumnEnd(line)                 ===[/column]
+  Heading(line, level, text, column) # / ## / ###。コラムの見出しは column=True
+  Para(line, end, text, raw, bolds)  地の文の段落。連続する行を1つにつなぐ
+                                     text は記法を外した本文、raw は記法を残した文字列
+  Item(line, text, raw)              箇条書き（- / 1.）の1項目
+  Block(line, kind)                  表（table）・図（image）・コードブロック（list）
+  ColumnEnd(line)                    コラムの終わり（</div>）
 
-#@# のコメント行、//footnote、ブロックの中身は返さない。
+コメント（<!-- -->）、front matter、脚注の本文（[^id]: …）は返さない。
 """
 import re
 from collections import namedtuple
@@ -27,9 +25,6 @@ ColumnEnd = namedtuple('ColumnEnd', 'line')
 
 VISUAL = {'image', 'indepimage', 'imgtable', 'table', 'graph'}
 
-HEAD = re.compile(r'^(=+)(\[[^\]]*\])?(\{[^}]*\})?\s*(.*)$')
-BLOCK = re.compile(r'^//([a-z]+)(.*)$')
-ITEM = re.compile(r'^\s+(\*+|\d+\.|:)\s+(.*)$')
 
 
 def plain(s):
@@ -50,58 +45,7 @@ def bold_count(s):
 
 
 def parse(path):
-    if path.endswith('.md'):
-        return parse_md(path)
-    lines = open(path, encoding='utf-8').read().split('\n')
-    out, buf, start = [], [], 0
-    in_block = None
-
-    def flush(end):
-        nonlocal buf
-        if buf:
-            raw = ''.join(x.strip() for x in buf)
-            out.append(Para(start, end, plain(raw), raw, bold_count(raw)))
-            buf = []
-
-    for i, line in enumerate(lines, 1):
-        if in_block:
-            if line.startswith('//}'):
-                in_block = None
-            continue
-        if line.startswith('#@'):
-            continue                    # コメント（#@# / #@warn）は段落を切らずに読み飛ばす
-        if not line.strip():
-            flush(i - 1)
-            continue
-        m = HEAD.match(line)
-        if m and line.startswith('='):
-            flush(i - 1)
-            opt = m.group(2) or ''
-            if opt.startswith('[/'):
-                out.append(ColumnEnd(i))
-            else:
-                out.append(Heading(i, len(m.group(1)), plain(m.group(4)).strip(),
-                                   opt == '[column]'))
-            continue
-        m = BLOCK.match(line)
-        if m:
-            flush(i - 1)
-            kind = m.group(1)
-            if line.rstrip().endswith('{'):
-                in_block = kind
-            if kind != 'footnote':
-                out.append(Block(i, kind))
-            continue
-        m = ITEM.match(line)
-        if m:
-            flush(i - 1)
-            out.append(Item(i, plain(m.group(2)), m.group(2)))
-            continue
-        if not buf:
-            start = i
-        buf.append(line)
-    flush(len(lines))
-    return out
+    return parse_md(path)
 
 
 # ---------- Markdown（VFM）----------

@@ -5,7 +5,7 @@
 **サウナ駆動開発**
 サブタイトル **エンジニアのためのサウナ入門**
 
-`config.yml` の `booktitle` / `subtitle` に反映済み。
+`vivliostyle.config.js` の `title` と `contents/titlepage.md`（大扉）に反映済み。
 
 ## 判断の記録
 

@@ -13,7 +13,7 @@ module.exports = {
   cover: { src: 'images/cover.png', name: 'サウナ駆動開発 表紙' },
   toc: { title: '目次', sectionDepth: 2 },
   entry: [
-    { rel: 'cover', pageBreakBefore: undefined },
+    { rel: 'cover' },
     'contents/titlepage.md',
     'contents/preface.md',
     { rel: 'contents', pageBreakBefore: 'right' },

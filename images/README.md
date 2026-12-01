@@ -4,64 +4,35 @@
 
 ## ファイルの置き方
 
-Re:VIEWは次の順で画像を探し、最初に見つかったものを使う（`review-docs/format.ja.md`）。
+章ごとにディレクトリを分け、原稿からはリポジトリのルートからのパスで参照する。
 
 ```
-1. images/<builder>/<chapid>/<id>.<ext>
-2. images/<builder>/<chapid>-<id>.<ext>
-3. images/<builder>/<id>.<ext>
-4. images/<chapid>/<id>.<ext>     ← 本書はこれを使う
-5. images/<chapid>-<id>.<ext>
-6. images/<id>.<ext>
+images/chapter03/set-cycle.png     ← ![1セットの流れ](images/chapter03/set-cycle.png)
+images/chapter08/moku.jpg
 ```
 
-本書は **4番目**の形式に統一する。章ごとにディレクトリを分ける。
-
-```
-images/chapter03/set-cycle.png     ← //image[set-cycle][...] から参照される
-images/chapter08/moku.png
-```
-
-`<chapid>` は原稿のファイル名から `.re` を除いたもの。`chapter03.re` なら `chapter03`。
+ディレクトリ名は原稿のファイル名から `.md` を除いたもの。`chapter03.md` なら `chapter03`。
+図番号（図3.1 など）は `theme/book.css` が章ごとに自動で振るので、原稿には書かない。
 
 ## 表紙
 
 表紙は章の画像とは扱いが違う。`images/cover.png`（章ディレクトリなし、直下）に置き、
-`config.yml` の `coverimage` から参照する。これはEPUB（電子版）の表紙になる。
+`vivliostyle.config.js` の `cover` から参照する。
+
+- 電子版のゲラ（`npm run build`）には、先頭のページとして入る
+- 印刷用のゲラ（`npm run build:print`）には入らない。表紙は本文とは別のデータで入稿するため（`vivliostyle.print.config.js`）
 
 現状は仮版（Canvaで作成、1410×2000px）。差し替えるときはファイルを置き換えて、
-`config.yml` の `coverimage` の拡張子を合わせる。ファイルが無い状態で `coverimage` を
-有効にするとビルドが落ちるので、画像を置くのが先。
-
-本文PDFにも同じ画像を入れている（`config.yml` の `pdfmaker.coverimage`）。電子版の見た目を
-確認するため。
-
-**`coverimage` だけでは足りない**。`texdocumentclass` が `media=print` だと
-`sty/review-jsbook.cls` が `\@reclscoverfalse` を立て、表紙ページそのものが出力されない
-（入稿時は表紙を別データで渡す前提のため）。本文PDFに表紙を入れるには `media=ebook` が要る。
-入稿用PDFを作るときは `media=print` に戻し、`pdfmaker.coverimage` も外す。
-
-表紙のPNGには pHYs チャンクで242dpiが埋まっているので、`keepaspectratio` のまま
-原寸で14.8×21.0cm、A5判ぴったりに収まる。差し替えるときも解像度情報を残しておくこと。
+拡張子が変わるなら `vivliostyle.config.js` の `cover.src` も合わせる。
 
 入稿用データを作るときの解像度に注意する。仮版の1410×2000pxはA5判の原寸で約240dpiで、
 電子版には十分だが印刷の目安（350dpi）には届かない。A5判で350dpiなら約2039×2894px必要。
 
-## 形式は PNG か JPEG
+## 形式
 
-本書はPDFとEPUBの両方をビルドする。両方が扱える形式はPNGとJPEGのみ。
-
-- **写真** → JPEG（`.jpg`）
-- **図解・スクリーンショット** → PNG（`.png`）
-
-| ビルダ | 対応する拡張子（優先順） |
-|---|---|
-| PDF（LaTeX） | .ai .eps .pdf .tif .tiff .png .bmp .jpg .jpeg .gif |
-| EPUB（HTML） | .png .jpg .jpeg .gif .svg |
-
-**SVGはPDF側で使えない**。図解をSVGで作った場合も、PNGに書き出してから置くこと。
-
-迷ったらPNG。写真をPNGにするとファイルが無駄に大きくなるので、そこだけJPEGにする。
+写真は JPEG（`.jpg`）、図解・スクリーンショットは PNG（`.png`）にする。
+Vivliostyle は SVG もそのまま組めるので、文字で書く図は SVG でもよい。
+写真をPNGにするとファイルが無駄に大きくなるので、そこだけJPEGにする。
 
 ## 解像度
 

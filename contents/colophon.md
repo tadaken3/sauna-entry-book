@@ -2,7 +2,7 @@
 class: colophon
 ---
 
-<!-- 奥付。Re:VIEW では config.yml から自動で作っていた内容を移した。発行日は頒布するイベントに合わせて直す。 -->
+<!-- 奥付。発行日と印刷所は、頒布するイベントと入稿先が決まったら直す。 -->
 
 <div class="colophon">
 <p class="colophon-title">サウナ駆動開発<br>エンジニアのためのサウナ入門</p>

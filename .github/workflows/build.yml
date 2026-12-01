@@ -2,8 +2,7 @@ name: Build Book
 
 on:
   push:
-    # main へのpushに加え、執筆用ブランチでもビルドを通しておく。
-    # PDFはローカル（Docker無し）で検証できないため、ここが唯一の検証点になる。
+    # main へのpushに加え、執筆用ブランチでもゲラを組んでおく。
     branches: [main, 'claude/**']
   pull_request:
     branches: [main]
@@ -11,30 +10,6 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    container:
-      image: vvakame/review:5.9
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Build EPUB
-        run: review-epubmaker config.yml
-
-      - name: Build PDF
-        run: review-pdfmaker config.yml
-
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: book
-          path: |
-            sauna-entry-book.epub
-            sauna-entry-book.pdf
-          retention-days: 30
-
-  # Vivliostyle への移行中は、Re:VIEW 版（上の build）と並べて組む。
-  # 見比べが終わったら上の build を消し、こちらだけにする。
-  vivliostyle:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -54,24 +29,23 @@ jobs:
       # 語・長さ・読点の検査は、結果を残すだけでビルドは止めない
       - name: 原稿の検査
         continue-on-error: true
-        run: bash .claude/skills/manuscript-checks/scripts/check-all.sh
+        run: npm run check
 
-      - name: Build PDF（電子版）
-        run: npx vivliostyle build
+      - name: ゲラ（電子版・表紙つき）
+        run: npm run build
 
-      - name: Build PDF（印刷用・トンボつき）
+      - name: ゲラ（印刷用・トンボつき）
         run: npm run build:print
 
       - name: ページ数
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null
-          pages=$(pdfinfo build/sauna-entry-book.pdf | awk '/^Pages/{print $2}')
-          echo "### ゲラ: ${pages}ページ" >> "$GITHUB_STEP_SUMMARY"
+          pages=$(pdfinfo build/sauna-entry-book-print.pdf | awk '/^Pages/{print $2}')
+          echo "### ゲラ（印刷用）: ${pages}ページ" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: book-vivliostyle
+          name: book
           path: build/*.pdf
           retention-days: 30
-
