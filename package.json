@@ -1,0 +1,15 @@
+{
+  "name": "sauna-entry-book",
+  "private": true,
+  "description": "サウナ駆動開発 ── エンジニアのためのサウナ入門（Vivliostyle 版）",
+  "scripts": {
+    "build": "vivliostyle build",
+    "build:print": "vivliostyle build --crop-marks --bleed 3mm -o build/sauna-entry-book-print.pdf",
+    "preview": "vivliostyle preview"
+  },
+  "devDependencies": {
+    "@fontsource/noto-sans-jp": "5.3.1",
+    "@fontsource/noto-serif-jp": "5.3.1",
+    "@vivliostyle/cli": "11.6.0"
+  }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """読点の打ち方を、多すぎと少なすぎの両側から測る。
 
-  python3 check-commas.py [contents/chapter03.re ...] [--per 1] [--run 38] [--min 25] [--max 50]
+  python3 check-commas.py [contents/chapter03.md ...] [--per 1] [--run 38] [--min 25] [--max 50]
 
 引数を省くと catalog.yml に載っている全原稿を見る。
 当たりを「ファイル:行」つきで出し、1件でもあれば終了コード 1 を返す。

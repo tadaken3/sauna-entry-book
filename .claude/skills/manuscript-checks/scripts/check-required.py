@@ -11,18 +11,19 @@
   2. 「サウナ・スパ健康アドバイザー」の資格に触れた段落の近く（同じ節）に、
      著者が医師ではないことを書いた文がある
   3. コアメッセージ「人生すべてうまくいく」は、はじめに・第1章・おわりにでだけ使う
-  4. contents/ の .re がすべて catalog.yml に載っていて、catalog.yml の原稿がすべて存在する
+  4. contents/ の .md がすべて vivliostyle.config.js に載っていて、載っている原稿がすべて存在する
+  5. 各章の見出しの data-chapter（紙面の「第◯章」）が、vivliostyle.config.js の並び順と合っている
 """
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _review import Heading, Para, Item, parse, files_from  # noqa: E402
+from _review import Heading, Para, Item, parse, files_from, book_entries  # noqa: E402
 
-SAFETY_FILE = 'contents/chapter02.re'
+SAFETY_FILE = 'contents/chapter02.md'
 CORE = '人生すべてうまくいく'
-CORE_FILES = {'preface.re', 'chapter01.re', 'postscript.re'}
+CORE_FILES = {'preface.md', 'chapter01.md', 'postscript.md'}
 
 
 def sections(items):
@@ -71,14 +72,37 @@ def main(argv):
                 if isinstance(x, (Para, Item, Heading)) and CORE in x.text:
                     errs.append(f'{f}:{x.line}: コアメッセージ「{CORE}」は、はじめに・第1章・おわりにでだけ使う')
 
-    # 4. catalog.yml と contents/ の対応
-    listed = {os.path.basename(f) for f in files}
-    for f in files:
+    # 4. vivliostyle.config.js と contents/ の対応
+    entries = book_entries()
+    listed = {os.path.basename(f) for f in entries}
+    for f in entries:
         if not os.path.exists(f):
-            errs.append(f'catalog.yml に載っている {f} が存在しない')
+            errs.append(f'vivliostyle.config.js に載っている {f} が存在しない')
     for name in sorted(os.listdir('contents')):
-        if name.endswith('.re') and name not in listed:
-            errs.append(f'contents/{name} が catalog.yml に載っていない（ビルドに含まれない）')
+        if name.endswith('.md') and name not in listed:
+            errs.append(f'contents/{name} が vivliostyle.config.js に載っていない（本に入らない）')
+
+    # 5. 章番号と並び順
+    n_chap, n_app = 0, 0
+    for f in entries:
+        if not os.path.exists(f):
+            continue
+        name = os.path.basename(f)
+        m = re.search(r'^#\s.*\{[^}]*data-chapter="([^"]+)"', open(f, encoding='utf-8').read(), re.M)
+        if name.startswith('chapter'):
+            n_chap += 1
+            want = str(n_chap)
+        elif name.startswith('appendix'):
+            n_app += 1
+            want = 'ABCDEFG'[n_app - 1]
+        else:
+            if m:
+                errs.append(f'{f}: 章ではないのに data-chapter="{m.group(1)}" が付いている')
+            continue
+        if not m:
+            errs.append(f'{f}: 章の見出しに data-chapter="{want}" が付いていない')
+        elif m.group(1) != want:
+            errs.append(f'{f}: data-chapter="{m.group(1)}" だが、並び順では {want}。本文中の「第◯章」の参照も見直す')
 
     for e in errs:
         print(e)

@@ -31,3 +31,47 @@ jobs:
             sauna-entry-book.epub
             sauna-entry-book.pdf
           retention-days: 30
+
+  # Vivliostyle への移行中は、Re:VIEW 版（上の build）と並べて組む。
+  # 見比べが終わったら上の build を消し、こちらだけにする。
+  vivliostyle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # 本書の約束（医師への相談の段落・章番号と並び順など）が崩れていたら止める
+      - name: 原稿の必須項目
+        run: python3 .claude/skills/manuscript-checks/scripts/check-required.py
+
+      # 語・長さ・読点の検査は、結果を残すだけでビルドは止めない
+      - name: 原稿の検査
+        continue-on-error: true
+        run: bash .claude/skills/manuscript-checks/scripts/check-all.sh
+
+      - name: Build PDF（電子版）
+        run: npx vivliostyle build
+
+      - name: Build PDF（印刷用・トンボつき）
+        run: npm run build:print
+
+      - name: ページ数
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          pages=$(pdfinfo build/sauna-entry-book.pdf | awk '/^Pages/{print $2}')
+          echo "### ゲラ: ${pages}ページ" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-vivliostyle
+          path: build/*.pdf
+          retention-days: 30
+

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """原稿の文字の量を、多すぎと少なすぎの両側から測る。
 
-  python3 check-density.py [contents/chapter03.re ...] [--line 38] [--para-lines 4]
+  python3 check-density.py [contents/chapter03.md ...] [--line 33] [--para-lines 4]
                            [--sentence 60] [--block 7] [--block-chars 600] [--avg 60]
 
 引数を省くと catalog.yml に載っている全原稿を見る。
-行数は A5 判の紙面の1行の字数（--line。既定は38字）で数える。
+行数は A5 判の紙面の1行の字数（--line。既定は33字。theme/book.css の版面の実測）で数える。
 当たりを出し、1件でもあれば終了コード 1 を返す。超えたら、段落を割る前に情報を削る。
 
 見るもの
-  段落    : --para-lines 行（既定は4行＝152字）を超える段落
+  段落    : --para-lines 行（既定は4行＝132字）を超える段落
   文      : --sentence 字を超える文（book-writing-policy「一文は短く」）
   かたまり: 見出し・図表・箇条書きの間に、地の文の段落が --block 個を超えて続き、
             かつ合計が --block-chars 字（既定は600字。A5 で半ページほど）を超える。1文の段落を重ねる
@@ -27,7 +27,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _review import Para, Block, parse, sentences, files_from  # noqa: E402
 
-DEFAULT = {'--line': 38, '--para-lines': 4, '--sentence': 60, '--block': 7, '--block-chars': 600, '--avg': 60}
+DEFAULT = {'--line': 33, '--para-lines': 4, '--sentence': 60, '--block': 7, '--block-chars': 600, '--avg': 60}
 
 
 def check(path, o):

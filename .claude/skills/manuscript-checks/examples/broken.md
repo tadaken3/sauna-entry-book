@@ -1,8 +1,10 @@
-#@# 検査が反応することを確かめるために、わざと崩した原稿。catalog.yml には載せない。
-#@#   python3 .claude/skills/manuscript-checks/scripts/check-all.sh .claude/skills/manuscript-checks/examples/broken.re
-= 最強のサウナ入門
+<!--
+検査が反応することを確かめるために、わざと崩した原稿。catalog.yml には載せない。
+  python3 .claude/skills/manuscript-checks/scripts/check-all.sh .claude/skills/manuscript-checks/examples/broken.md
+-->
+# 最強のサウナ入門
 
-== はじめに：サウナの正体
+## はじめに：サウナの正体
 
 サウナは驚くほど効きます。自律神経が整います。睡眠の質も上がると言われています。
 
@@ -10,6 +12,6 @@
 
 サウナ室に入り、汗をかき、水風呂で冷やし、外気浴をすることで、心と体のバランスを取り戻すことができ、仕事の生産性も一気に上がるので結果として毎日のパフォーマンスが向上していくわけです。
 
-== 入り方は、簡単
+## 入り方は、簡単
 
 サウナは、最高です！ 水風呂も、最高です！ 外気浴も、最高です！ 本当に、最高です！

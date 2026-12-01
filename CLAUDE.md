@@ -1,12 +1,22 @@
 # CLAUDE.md
 
-技術同人誌『サウナ駆動開発 ── エンジニアのためのサウナ入門』のRe:VIEW原稿リポジトリ。技術書典21での頒布を目標とする。A5判・60〜80ページ想定。
+技術同人誌『サウナ駆動開発 ── エンジニアのためのサウナ入門』のRe:VIEW原稿リポジトリ。技術書典22での頒布を目標とする（技術書典21から延期）。A5判・60〜80ページ想定。
 
 本書のゴール「最後のページを閉じた読者が『よし、サウナ行ってみよう。』と思う」
 
 根底にあるメッセージは「サウナに入ると、人生すべてうまくいく。」。ただしこれは著者の実感を表した言葉であり、健康効果の主張ではない。扱い方は `book-writing-policy` スキルの「コアメッセージの扱い」を必ず参照する。
 
 著者インタビューの内容は `notes/interview-brief.md` にある。原稿を書くときの一次資料。ここに無い体験・数値を勝手に足さない。
+
+## Vivliostyle へ移行中（2026年12月〜）
+
+組版を Re:VIEW から Vivliostyle（CSS 組版）へ移している。見比べが終わるまでは両方が並んでいる。
+
+- **原稿の正は `contents/*.md`**（Markdown・VFM）。`contents/*.re` は見比べ用に残しているだけなので、もう書き換えない。
+- 章立ての唯一のソースは `vivliostyle.config.js` の `entry`。章の見出しには `{data-chapter="3"}` のように章番号を持たせる（紙面の「第3章」になる）。並び順との食い違いは `check-required.py` が止める。
+- 紙面は `theme/book.css`。書体は npm の `@fontsource` の Noto Serif JP / Noto Sans JP（TrueType 形式で埋め込まれるもの）を使う。
+- ゲラは `npm install` のあと `npx vivliostyle build` で `build/sauna-entry-book.pdf` に組む（約20秒）。トンボつきの印刷用は `npm run build:print`。クラウドの環境では `--executable-browser` で既存の Chromium を指定する。
+- 下の「ディレクトリ構成」「ビルド」「スタイルのカスタマイズ」の Re:VIEW の記述は、切り替えが終わったら書き直す。
 
 ## ディレクトリ構成
 

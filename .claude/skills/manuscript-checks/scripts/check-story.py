@@ -4,7 +4,7 @@
 止めるための検査ではないので、終了コードは常に 0。1件ずつ、直すかどうかを決める。
 著者の文体（tadaken3-style の短文リズム）と重なる型もあるので、機械的に全部は直さない。
 
-  python3 check-story.py [contents/chapter03.re ...] [--run 900] [--bold 10] [--section-min 80]
+  python3 check-story.py [contents/chapter03.md ...] [--run 900] [--bold 10] [--section-min 80]
 
 引数を省くと catalog.yml に載っている全原稿を見る。
 

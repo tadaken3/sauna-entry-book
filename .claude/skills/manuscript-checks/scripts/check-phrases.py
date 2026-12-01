@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """原稿から、AI が書いた文に出やすい語と、本書の方針に反する語を探す。
 
-  python3 check-phrases.py [contents/chapter03.re ...] [--allow 語,語] [--bang 3]
+  python3 check-phrases.py [contents/chapter03.md ...] [--allow 語,語] [--bang 3]
 
 引数を省くと catalog.yml に載っている全原稿を見る。
 当たりを「ファイル:行」つきで出し、1件でもあれば終了コード 1 を返す。
