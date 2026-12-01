@@ -23,12 +23,12 @@
 | `parts/` | **素材データベース**。本には入らない。使い方は `parts/README.md` |
 | `parts/talks/scripts/` | 喋る前の台本（章ごとの問い）。原稿の TODO から `tools/talks/make-scripts.py` で作る |
 | `parts/talks/dumps/` | 喋ったトークの文字起こし。**原文のまま**1本1ファイル。1文字も変えない |
-| `parts/ideas/` | ネタ（1件1ファイル） |
+| `parts/ideas/` | ネタ（1件1ファイル）。「ネタ登録して」で `idea-register` スキルが登録する |
 | `parts/index.md` | 素材の索引（状態・反映先） |
 | `parts/interview-brief.md` | 著者インタビュー（第1回・第2回）。体験談の一次資料。ここに無い体験を創作しない |
 | `parts/facility-research.md` | サ活から抽出した施設データ。第5章・第6章の一次資料 |
 | `planning/` | **企画とレビュー記録**。構成（`outline.md`）、執筆指示書（`writer-guide.md`）、作業計画（`work-plan.md`）、レビュー（`reviews/`）、赤入れ還元ログ（`redline-log.md`） |
-| `tools/` | **検査ツール**。原稿の検査（`tools/checks/`）、台本づくり（`tools/talks/`） |
+| `tools/` | **検査ツール**。原稿の検査（`tools/checks/`）、台本づくり（`tools/talks/`）、ネタの登録（`tools/ideas/`） |
 | `build/` | **ゲラ**。`npm run build` の出力。git には入れない |
 | `.claude/skills/` | 執筆・レビュー用スキル |
 | `.devcontainer/` / `.vscode/` | Codespaces の設定（Node.js 22 と Chromium）、エディタ設定とタスク |
