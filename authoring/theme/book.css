@@ -172,6 +172,11 @@ h1[data-chapter] ~ section figure.table > figcaption::before,
 h1[data-chapter] ~ figure.table > figcaption::before {
   content: "表" counter(chapter) "." counter(table) "\3000";
 }
+h1[data-chapter="A"] ~ section figure.table > figcaption::before,
+h1[data-chapter="B"] ~ section figure.table > figcaption::before,
+h1[data-chapter="C"] ~ section figure.table > figcaption::before {
+  content: "表" counter(chapter, upper-alpha) "." counter(table) "\3000";
+}
 table {
   border-collapse: collapse;
   margin: 0 auto;
@@ -192,6 +197,11 @@ figure img { max-width: 100%; max-height: 70mm; }
 figure:not(.table) > figcaption { margin-top: 2mm; margin-bottom: 0; }
 h1[data-chapter] ~ section figure:not(.table) > figcaption::before {
   content: "図" counter(chapter) "." counter(figure) "\3000";
+}
+h1[data-chapter="A"] ~ section figure:not(.table) > figcaption::before,
+h1[data-chapter="B"] ~ section figure:not(.table) > figcaption::before,
+h1[data-chapter="C"] ~ section figure:not(.table) > figcaption::before {
+  content: "図" counter(chapter, upper-alpha) "." counter(figure) "\3000";
 }
 
 /* ---------- 図解（SVG。@svg(…|キャプション) で埋め込む） ---------- */
