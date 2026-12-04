@@ -22,7 +22,7 @@ jobs:
       - name: Install
         run: npm ci
 
-      # 本書の約束（医師への相談の段落・章番号と並び順など）が崩れていたら止める
+      # 原稿と組版の設定（章立て・章番号・画像のパス）が食い違っていたら止める
       - name: 原稿の必須項目
         run: python3 tools/checks/check-required.py
 
