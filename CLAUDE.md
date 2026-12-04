@@ -19,6 +19,7 @@
 | `parts/talks/misrecognitions.md` | 音声入力の聞き間違いの表 |
 | `parts/to-confirm.md` | 原稿に書く前に確かめる事実の表 |
 | `parts/data/`・`interview-brief.md`・`facility-research.md`・`sauna-stock-yutai.md` | 一次資料（サ活の CSV、登壇スライド、インタビュー、施設データ、株主優待の記録） |
+| `planning/reviews/` | レビューの記録。指摘を出どころ（著者のセルフレビュー・読者・AI）ごとにファイルを分け、1件ずつ反映か見送りかと理由を残す（`planning/reviews/README.md`） |
 | `neta/` | SNS（Threads など）に投稿するためのネタ帳。本の素材ではない（`neta/CLAUDE.md`） |
 | `tools/` | 検査とネタ登録のスクリプト（`tools/README.md`）。リポジトリのルートで実行する |
 | `.claude/skills/` | `tadaken3-writing`（原稿を書く・直す・検査する）、`idea-register`（ネタを登録する）、`voice-dump`（トークを保存して振り分ける） |
@@ -28,6 +29,7 @@
 
 - 著者が喋ったトークは `voice-dump`、ネタは `idea-register` の手順で扱う。トークを処理したら、確かめたい点を3つまで著者に聞く
 - 原稿を書くときは `tadaken3-writing` を読む。章題・構成案を著者と決めてから本文を書く
+- レビューの指摘を受けたら、手を付ける前に `planning/reviews/` に全部書き出す。修正案を見せ、著者が「反映して」と言ってから原稿を直す
 - 体験として書く文は、`parts/` の一次資料にあるものだけを使う。無い体験や数字は作らず、著者に聞く
 - 施設・商品・本・人の名前は、公式の情報で表記を確かめる。確かめられないものは `parts/to-confirm.md` に入れる
 - 決まったこと：副題は「エンジニアのためのサウナ入門」のまま。正しい入り方の章は、日本サウナ・スパ協会の「ととのう2.0」を骨組みにし、加藤容崇さんの本2冊で補う
