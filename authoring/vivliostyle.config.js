@@ -36,7 +36,7 @@ module.exports = {
   entry: [
     { rel: 'cover' },
     'authoring/contents/titlepage.md',
-    // 2026-12-04 に原稿を白紙に戻した。新しい章立ては planning/outline.md で決めてから、ここに並べる。
+    // 2026-12-04 に原稿を白紙に戻した。新しい章立てを決めたら、ここに並べる。
     // 本文を足したら、目次 { rel: 'contents', pageBreakBefore: 'right' } も戻す。
     'authoring/contents/colophon.md',
   ],
