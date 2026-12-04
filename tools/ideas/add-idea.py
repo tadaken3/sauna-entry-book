@@ -2,10 +2,10 @@
 """ネタを1件登録する。ファイルを作り、parts/index.md の表に1行足す。
 
   python3 tools/ideas/add-idea.py --title "朝サウナの帰りに見た景色" --kind 体験 \
-      --source "2026-12-05 の音声ダンプ" --body body.md [--where "chapter06.md「この本は朝サウナから始まった」"]
+      --source "2026-12-05 の音声ダンプ" --body body.md [--where "サウナ駆動開発の話"]
 
   --title   ネタの短い題（ファイル名と索引に使う）
-  --kind    体験 / 気づき / 実例 / 読者の悩み / 数字 / そのほか
+  --kind    体験 / 気づき / 実例 / 読者の悩み / 数字 / 構成 / そのほか
   --source  どこで拾ったか（喋ったトーク、SNS、会話、読んだ本など）
   --body    「内容」と「本のどこで使えそうか」を書いた Markdown のファイル（- で標準入力）
   --where   使えそうな場所の候補（索引の備考に入る。反映先は採用したときに書く）
@@ -22,7 +22,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 IDEAS = os.path.join(ROOT, 'parts', 'ideas')
 INDEX = os.path.join(ROOT, 'parts', 'index.md')
-KINDS = ('体験', '気づき', '実例', '読者の悩み', '数字', 'そのほか')
+KINDS = ('体験', '気づき', '実例', '読者の悩み', '数字', '構成', 'そのほか')
 
 
 def next_id():
