@@ -23,7 +23,7 @@
 | `neta/` | SNS（Threads など）に投稿するためのネタ帳。本の素材ではない（`neta/CLAUDE.md`） |
 | `tools/` | 検査とネタ登録のスクリプト（`tools/README.md`）。リポジトリのルートで実行する |
 | `.claude/skills/` | `tadaken3-writing`（原稿を書く・直す・検査する）、`idea-register`（ネタを登録する）、`voice-dump`（トークを保存して振り分ける） |
-| `.github/workflows/` | `build.yml`（push と PR でゲラを組む）、`claude.yml`・`claude-code-review.yml` |
+| `.github/workflows/` | `build.yml`（push と PR でゲラを組む）、`claude.yml` |
 
 ## 進め方
 
