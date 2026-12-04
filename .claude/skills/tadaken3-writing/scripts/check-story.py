@@ -4,7 +4,7 @@
 止めるための検査ではないので、終了コードは常に 0。警告が無ければ OK とだけ出す。
 1件ずつ、直すかどうかを決める。
 
-  python3 check-story.py article.md [article2.md ...] [--run 900] [--nums 3]
+  python3 check-story.py chapter01.md [chapter02.md ...] [--run 900] [--nums 3]
 
 見るもの
   1. 同じ形の見出しが3本続く（動詞止め・呼びかけ・同じ語尾）。複数ファイルを渡すと最初の見出しどうしも見る
@@ -56,7 +56,8 @@ def count_nums(par):
 def check(path, run_limit, num_limit):
     out = []
     try:
-        lines = open(path, encoding='utf-8').read().split('\n')
+        text = open(path, encoding='utf-8').read()
+        lines = re.sub(r'<!--.*?-->', lambda m: '\n' * m.group(0).count('\n'), text, flags=re.S).split('\n')
     except OSError as e:
         return [f'読めません: {e}']
     in_code = False
@@ -101,7 +102,7 @@ def check(path, run_limit, num_limit):
         if m:
             flush(i)
             lv, kind = len(m.group(1)), heading_kind(m.group(2))
-            if '、' in m.group(2):
+            if '、' in re.sub(r'\{[^}]*\}\s*$', '', m.group(2)):
                 out.append(f'{i}: 見出しに読点（{m.group(2)}）。読点を外し、節の中身が分かる見出しにする')
             for deeper in [k for k in prev if k > lv]:
                 del prev[deeper]         # 上の見出しが変わったら、下の階層の連続は切る
@@ -112,13 +113,13 @@ def check(path, run_limit, num_limit):
             else:
                 prev[lv] = (kind, 1, i)
             continue
-        visual = (line.startswith('![') or re.match(r'^\s*<(figure|img|table|svg)\b', line)
+        visual = (line.startswith(('![', '@svg')) or re.match(r'^\s*<(figure|img|table|svg|div class="column")\b', line)
                   or line.startswith('|') or line.startswith('>') or line.startswith(':::'))
         if visual:
             flush(i)
             run = 0
             continue
-        if not line.strip() or re.match(r'^\s*([-*+]|\d+[.)])\s', line) or line.lstrip().startswith('<'):
+        if not line.strip() or re.match(r'^\s*([-*+]|\d+[.)])\s', line) or line.lstrip().startswith(('<', '[^')):
             flush(i)
             continue
         if not par:

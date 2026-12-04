@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """記事の Markdown から、AI が書いた文に出やすい語と形を探す。
 
-  python3 check-phrases.py article.md [--allow 語,語] [--bang 4] [--emoji 5]
+  python3 check-phrases.py chapter.md [--allow 語,語] [--bang 4] [--emoji 0] [--bold 1]
+
+数は1ファイル（1章）ごとに数える。
 
 当たりを行番号つきで出し、1件でもあれば終了コード 1 を返す。
 当たった文は語だけを差し替えず、その文で言いたいことを決めてから書き直す。
 記事の主題として必要な語は --allow で外す（例: --allow 土台,道具）。
-コードブロック・URL・画像の行は語の検査から外す。front matter の title も見ない。
+コードブロック・URL・画像の行・コメント（<!-- -->）は語の検査から外す。front matter の title も見ない。
 """
 import re
 import sys
@@ -38,7 +40,7 @@ EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿⬀-⯿]')
 
 
 def main(argv):
-    allow, bang_max, emoji_max, files = set(), 4, 5, []
+    allow, bang_max, emoji_max, bold_max, files = set(), 4, 0, 1, []
     it = iter(argv)
     for a in it:
         if a == '--allow':
@@ -47,6 +49,8 @@ def main(argv):
             bang_max = int(next(it))
         elif a == '--emoji':
             emoji_max = int(next(it))
+        elif a == '--bold':
+            bold_max = int(next(it))
         else:
             files.append(a)
     if not files:
@@ -54,7 +58,7 @@ def main(argv):
         return 0
     total = 0
     for f in files:
-        hits = check(open(f, encoding='utf-8').read(), allow, bang_max, emoji_max)
+        hits = check(open(f, encoding='utf-8').read(), allow, bang_max, emoji_max, bold_max)
         total += len(hits)
         for h in hits:
             print(f'{f}:{h}')
@@ -62,10 +66,11 @@ def main(argv):
     return 1 if total else 0
 
 
-def check(text, allow, bang_max, emoji_max):
+def check(text, allow, bang_max, emoji_max, bold_max=1):
     out = []
     # front matter は行数を保って空にする
     text = re.sub(r'\A---\n.*?\n---\n', lambda m: '\n' * m.group(0).count('\n'), text, flags=re.S)
+    text = re.sub(r'<!--.*?-->', lambda m: '\n' * m.group(0).count('\n'), text, flags=re.S)
     lines = text.split('\n')
     in_code = in_note = False
     bangs = emojis = bolds = 0
@@ -83,18 +88,18 @@ def check(text, allow, bang_max, emoji_max):
             continue
         is_heading = bool(re.match(r'#{1,6} ', s))
         is_card = bool(re.match(r'https?://\S+$', s))
-        is_image = s.startswith('![') or s.startswith('<img')
+        is_image = s.startswith(('![', '<img', '<figure', '@svg'))
         # 形の検査
         if is_heading:
-            h = s.lstrip('# ')
+            h = re.sub(r'\s*\{[^}]*\}\s*$', '', s.lstrip('# '))
             if EMOJI.search(h):
                 out.append(f'{i}: 見出しに絵文字: {s}')
             if re.search(r'[:：]', h):
                 out.append(f'{i}: 見出しにコロン: {s}')
             if re.search(r'(です|ます|ました|でした)[。！!]?$', h):
                 out.append(f'{i}: 見出しが「です・ます」: {s}')
-            if re.fullmatch(r'(まとめ|おわりに|はじめに|最後に)', h):
-                out.append(f'{i}: 型どおりの見出し「{h}」。締めは「おまけ」か読者への呼びかけにする')
+            if re.fullmatch(r'(まとめ|最後に|この章のまとめ)', h):
+                out.append(f'{i}: 型どおりの見出し「{h}」。章の締めは、読者が次にすることか次の章への橋にする')
         if is_image and prev_kind == 'heading':
             out.append(f'{i}: 見出しの直後が画像。図を受ける文を1〜2文置いてから出す')
         if is_card and prev_kind == 'card':
@@ -135,9 +140,9 @@ def check(text, allow, bang_max, emoji_max):
     if bangs > bang_max:
         out.append(f'全体: 本文の「！」が{bangs}か所（{bang_max}か所まで。山場だけに置く）')
     if emojis > emoji_max:
-        out.append(f'全体: 絵文字が{emojis}個（{emoji_max}個まで。文末のワンポイントだけ）')
-    if bolds > 1:
-        out.append(f'全体: 本文の太字が{bolds}か所（読み飛ばされると事故になる1か所まで）')
+        out.append(f'全体: 絵文字が{emojis}個（{emoji_max}個まで。紙の本では書体に無い絵文字が欠ける）')
+    if bolds > bold_max:
+        out.append(f'全体: 本文の太字が{bolds}か所（{bold_max}か所まで。読み飛ばされると事故になる所だけ）')
     return out
 
 

@@ -8,7 +8,16 @@ tadaken3-writing
   Licensed under the Apache License, Version 2.0（同梱の LICENSE を参照）
 
 改変の内容（2026-12-04）
-  - skills/minorun-blog/ を tadaken3-writing として取り込み、リポジトリ直下の examples/ の sample と broken を examples/ に置いた
-  - references/voice.md の「タイトルの型」「文体」「説明の技法」を、タダケンのブログ20本から抜き出した内容に書き換え、抜き出した記事の一覧を足した
-  - SKILL.md の name・description・見出しと冒頭の説明を書き換えた
-  - それ以外のファイル（references/story.md・ai-smell.md・figures.md・qiita.md、scripts/）は元のまま
+  - skills/minorun-blog/ を tadaken3-writing として取り込み、リポジトリ直下の examples/ から sample と broken の article.md を examples/ に置いた
+  - references/voice.md の「タイトルの型」「文体」「説明の技法」を、タダケンのブログ20本から抜き出した内容に書き換え、
+    本の原稿へ持ち込むときの読み替え表と、抜き出した記事の一覧を足した
+  - 技術同人誌『サウナ駆動開発』の原稿（Vivliostyle の VFM、A5 判）向けに直した
+    - SKILL.md：進め方・紙面の作法・検査の手順を、本の原稿の章・節・脚注・コラム・ゲラに合わせて書き換えた
+    - references/qiita.md を外し、本の記法と紙面の決まりを references/book.md に書いた
+    - references/figures.md：HTML で組んで撮る図を、原稿に埋め込む SVG の図に書き換えた。図の検査スクリプト（*.cjs）は外した
+    - references/story.md：記事の種類ごとの骨格を、章の種類ごとの骨格に書き換えた
+    - scripts/：コメント（<!-- -->）・図（@svg）・脚注・章の見出しの {data-chapter} を読めるようにした。
+      check-density.py の1行の字数の既定を25字から紙面の33字に、段落の平均の上限を60字から80字（--avg）に変えた。
+      check-phrases.py の絵文字の上限を0にし、太字の上限を --bold で変えられるようにし、「はじめに」「おわりに」の見出しを許した
+  - references/ai-smell.md は元のまま
+  - examples/ の記事は元のブログ向けなので、検査を確かめるときは --line 25 --avg 60 を付けて流す
