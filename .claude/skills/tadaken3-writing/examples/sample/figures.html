@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>見本の図（ヘラブナ釣り）</title>
+<style>
+body{margin:0;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#0c3a52}
+.figure{width:1000px;box-sizing:border-box;padding:40px;background:#fff}
+svg{display:block}
+.main{font-size:48px;font-weight:800;fill:#0c3a52}
+.sub{font-size:36px;font-weight:600;fill:#3d6272}
+.note{font-size:34px;font-weight:700;fill:#0b84c0}
+.num{font-size:36px;font-weight:800;fill:#fff;text-anchor:middle}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="deep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d6fd8"/><stop offset=".55" stop-color="#0b8fc4"/><stop offset="1" stop-color="#0891b2"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f4fa"/><stop offset="1" stop-color="#cfe7f1"/></linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#08647f" flood-opacity=".18"/></filter>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b84c0"/></marker>
+  </defs>
+</svg>
+
+<!-- 図1 水の中の断面 -->
+<div class="figure" id="fig1">
+<svg width="920" height="506" viewBox="0 0 920 506">
+  <g transform="scale(0.75)">
+  <!-- 水 -->
+  <rect x="0" y="200" width="720" height="400" fill="url(#water)"/>
+  <rect x="0" y="596" width="720" height="30" rx="6" fill="#c9d6dd"/>
+  <line x1="0" y1="200" x2="720" y2="200" stroke="#0b84c0" stroke-width="4"/>
+  
+  
+  <!-- 竿と道糸 -->
+  <path d="M0,40 L250,104" stroke="#24506b" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M250,104 Q330,96 400,126" stroke="#24506b" stroke-width="2" fill="none"/>
+  <!-- ウキ：トップの目盛り（水面の上に4つ） -->
+  <g id="uki1"></g>
+  <!-- 道糸とハリス -->
+  <line x1="400" y1="492" x2="400" y2="500" stroke="#24506b" stroke-width="2"/>
+  <path d="M400,500 Q384,530 380,556" stroke="#24506b" stroke-width="2" fill="none"/>
+  <path d="M400,500 Q424,540 432,562" stroke="#24506b" stroke-width="2" fill="none"/>
+  <!-- ダンゴが溶けて広がる -->
+  <g id="cloud"></g>
+  <circle cx="378" cy="578" r="17" fill="#e2c895"/>
+  <circle cx="434" cy="578" r="17" fill="#e2c895"/>
+  <!-- ヘラブナ（頭を下げてエサを吸い込む） -->
+  <g transform="translate(552,512) rotate(-30)">
+    <path d="M-92,0 C-78,-46 40,-52 72,-14 L118,-44 L108,0 L118,44 L72,14 C40,52 -78,46 -92,0 Z" fill="#5f8aa3"/>
+    <circle cx="-62" cy="-8" r="6" fill="#fff"/>
+  </g>
+  <g transform="translate(190,330) scale(-0.6,0.6)" opacity=".55">
+    <path d="M-92,0 C-78,-46 40,-52 72,-14 L118,-44 L108,0 L118,44 L72,14 C40,52 -78,46 -92,0 Z" fill="#7fa3b8"/>
+  </g>
+  
+  </g>
+  <text class="sub" x="14" y="130">水面</text>
+  <text class="sub" x="14" y="428" style="fill:#5f7f92">池の底</text>
+  <line x1="318" y1="120" x2="546" y2="120" stroke="#0b84c0" stroke-width="3"/>
+  <rect class="badge" x="560" y="94" width="52" height="52" rx="26" fill="url(#deep)"/><text class="num" x="586" y="133">1</text>
+  <text class="main" x="628" y="116">ウキ</text>
+  <text class="sub" x="628" y="170">目盛りで知らせる</text>
+  <line x1="506" y1="300" x2="546" y2="300" stroke="#0b84c0" stroke-width="3"/>
+  <rect class="badge" x="560" y="274" width="52" height="52" rx="26" fill="url(#deep)"/><text class="num" x="586" y="313">2</text>
+  <text class="main" x="628" y="296">ヘラブナ</text>
+  <text class="sub" x="628" y="350">エサを吸い込む</text>
+  <line x1="350" y1="433" x2="546" y2="433" stroke="#0b84c0" stroke-width="3"/>
+  <rect class="badge" x="560" y="407" width="52" height="52" rx="26" fill="url(#deep)"/><text class="num" x="586" y="446">3</text>
+  <text class="main" x="628" y="429">ダンゴ</text>
+  <text class="sub" x="628" y="483">溶けて魚を寄せる</text>
+</svg>
+</div>
+
+<!-- 図2 ウキの動きの読み方 -->
+<div class="figure" id="fig2">
+<svg id="fig2svg" width="920" height="780" viewBox="0 0 920 780"></svg>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,a,s){const t=el('text',a,p);t.textContent=s;return t}
+const BAND=22, COLORS=['#ff6b5f','#ffb020'];
+// ウキを描く。cx：中心、surface：水面のy、shown：水面から出す目盛りの数
+function uki(g,cx,surface,shown,opt={}){
+  const top=surface-shown*BAND;
+  for(let i=0;i<9;i++){
+    el('rect',{x:cx-7,y:top+i*BAND,width:14,height:BAND-3,rx:2,fill:COLORS[i%2],opacity:top+i*BAND>=surface?.45:1},g);
+  }
+  const bodyTop=top+9*BAND;
+  el('ellipse',{cx,cy:bodyTop+58,rx:15,ry:62,fill:'#24506b',opacity:bodyTop>=surface?.85:1},g);
+  if(!opt.limit||bodyTop+160<=opt.limit) el('line',{x1:cx,y1:bodyTop+120,x2:cx,y2:bodyTop+160,stroke:'#24506b','stroke-width':3},g);
+  return bodyTop+160;
+}
+// 図1のウキ
+uki(document.getElementById('uki1'),400,200,3);
+// 溶けて広がるダンゴ
+(function(){let s=11;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
+ const g=document.getElementById('cloud');
+ for(let i=0;i<46;i++){const a=r()*Math.PI, d=20+r()*90;
+  el('circle',{cx:406+Math.cos(a)*d*1.3*(r()<.5?-1:1),cy:574-Math.sin(a)*d,r:3+r()*5,fill:'#e2c895',opacity:.35+r()*.4},g)}})();
+
+// 図2
+(function(){
+  const svg=document.getElementById('fig2svg');
+  const W=440,GAP=40,H=370,SURF=250;
+  const steps=[
+    {n:'1',t:'なじみ',c:'ゆっくり沈む',shown:4,mv:'down'},
+    {n:'2',t:'サワリ',c:'フワフワ動く',shown:4,mv:'both'},
+    {n:'3',t:'食いアタリ',c:'ツンと1目盛り',shown:3,mv:'tsun'},
+  ];
+  steps.forEach((s,i)=>{
+    const x=(i%2)*(W+GAP), y0=Math.floor(i/2)*(H+GAP);
+    const g=el('g',{transform:`translate(0,${y0})`},svg);
+    el('rect',{x,y:0,width:W,height:H,rx:24,fill:'#fff',filter:'url(#sh)'},g);
+    const cp=el('clipPath',{id:'cp'+i},g); el('rect',{x,y:0,width:W,height:H,rx:24},cp);
+    const w=el('g',{'clip-path':`url(#cp${i})`},g);
+    el('rect',{x,y:SURF,width:W,height:H-SURF,fill:'url(#water)'},w);
+    el('line',{x1:x,y1:SURF,x2:x+W,y2:SURF,stroke:'#0b84c0','stroke-width':3},w);
+    const cx=x+210;
+    if(s.mv==='tsun'){ // 直前の位置を点線で残す
+      el('rect',{x:cx-9,y:SURF-(s.shown+1)*BAND-2,width:18,height:BAND+1,rx:3,fill:'none',stroke:'#0b84c0','stroke-width':2,'stroke-dasharray':'5 4'},w);
+    }
+    uki(w,cx,SURF,s.shown,{limit:H});
+    const ax=x+300;
+    if(s.mv==='down') el('path',{d:`M${ax},${SURF-100} L${ax},${SURF-24}`,stroke:'#0b84c0','stroke-width':5,fill:'none','marker-end':'url(#ah)'},g);
+    if(s.mv==='both') el('path',{d:`M${ax},${SURF-104} L${ax},${SURF-24}`,stroke:'#0b84c0','stroke-width':5,fill:'none','marker-end':'url(#ah)','marker-start':'url(#ah)'},g);
+    if(s.mv==='tsun') el('path',{d:`M${ax},${SURF-104} L${ax},${SURF-56}`,stroke:'#0b84c0','stroke-width':7,fill:'none','marker-end':'url(#ah)'},g);
+    el('rect',{class:'badge',x:x+30,y:30,width:52,height:52,rx:26,fill:'url(#deep)'},g);
+    txt(g,{class:'num',x:x+56,y:69},s.n);
+    txt(g,{class:'main',x:x+98,y:74},s.t);
+    txt(g,{class:'sub',x:x+30,y:136},s.c);
+  });
+  // 結果：合わせる
+  const x=W+GAP;
+  const g=el('g',{transform:`translate(0,${H+GAP})`},svg);
+  el('rect',{x,y:0,width:W,height:H,rx:24,fill:'url(#deep)',filter:'url(#sh)'},g);
+  txt(g,{x:x+W/2,y:176,'text-anchor':'middle',style:'font-size:56px;font-weight:800;fill:#fff'},'合わせる');
+  txt(g,{x:x+W/2,y:238,'text-anchor':'middle',style:'font-size:38px;font-weight:600;fill:#e3f6fb'},'すぐ竿を立てる');
+})();
+</script>
+</body>
+</html>

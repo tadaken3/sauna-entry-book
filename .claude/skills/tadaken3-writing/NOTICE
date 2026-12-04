@@ -1,0 +1,14 @@
+tadaken3-writing
+
+このスキルは、次の作品をもとに改変したものです。
+
+  minorun-blog-skill
+  https://github.com/minorun365/minorun-blog-skill
+  Copyright 2026 Minoru Onda
+  Licensed under the Apache License, Version 2.0（同梱の LICENSE を参照）
+
+改変の内容（2026-12-04）
+  - skills/minorun-blog/ を tadaken3-writing として取り込み、リポジトリ直下の examples/ の sample と broken を examples/ に置いた
+  - references/voice.md の「タイトルの型」「文体」「説明の技法」を、タダケンのブログ20本から抜き出した内容に書き換え、抜き出した記事の一覧を足した
+  - SKILL.md の name・description・見出しと冒頭の説明を書き換えた
+  - それ以外のファイル（references/story.md・ai-smell.md・figures.md・qiita.md、scripts/）は元のまま
