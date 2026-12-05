@@ -38,6 +38,7 @@ module.exports = {
     'authoring/contents/titlepage.md',
     { rel: 'contents', pageBreakBefore: 'right' },
     'authoring/contents/chapter01.md',
+    'authoring/contents/chapter02.md',
     'authoring/contents/colophon.md',
   ],
 };
