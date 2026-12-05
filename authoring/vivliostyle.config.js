@@ -38,7 +38,7 @@ module.exports = {
     'authoring/contents/titlepage.md',
     { rel: 'contents', pageBreakBefore: 'right' },
     'authoring/contents/chapter01.md',
-    'authoring/contents/chapter02.md',
+    'authoring/contents/chapter02.md',   // 第2章 サウナは我慢大会ではない（2026-12-05 採用）
     'authoring/contents/colophon.md',
   ],
 };

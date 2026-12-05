@@ -8,3 +8,5 @@
 | `sauna-entry-book-D.pdf` | 2026-12-05 | 第2章が2本目「サウナは我慢大会ではない」（`authoring/contents/chapter02.md`）。18ページ |
 
 どちらも第1章は main の版（PR #35）。
+
+2026-12-05、著者が D を採用した。
