@@ -36,8 +36,9 @@ module.exports = {
   entry: [
     { rel: 'cover' },
     'authoring/contents/titlepage.md',
-    // 2026-12-04 に原稿を白紙に戻した。新しい章立てを決めたら、ここに並べる。
-    // 本文を足したら、目次 { rel: 'contents', pageBreakBefore: 'right' } も戻す。
+    // 2026-12-04 に原稿を白紙に戻した。章立ては Issue #34 の claude-chat 案で書き始めている。
+    { rel: 'contents', pageBreakBefore: 'right' },
+    'authoring/contents/chapter01.md',   // 第1章 ただ暑いだけの部屋だと思っていた（章題は仮）
     'authoring/contents/colophon.md',
   ],
 };
