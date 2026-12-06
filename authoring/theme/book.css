@@ -143,6 +143,19 @@ h1[data-chapter="B"] ~ section h2::before,
 h1[data-chapter="C"] ~ section h2::before {
   content: counter(chapter, upper-alpha) "." counter(section) "\3000";
 }
+/* 節の見出しに添える一言。## 見出し <span class="sub" data-t="一言"></span> と書く。
+   一言は data-t に入れて CSS で出すので、柱と見出しの id には入らない。目次には一緒に出る */
+span.sub::after { content: attr(data-t); }
+h2:has(span.sub) { break-inside: avoid; }
+h2 span.sub {
+  display: block;
+  break-before: avoid;
+  break-after: avoid;
+  font-size: 8.5pt;
+  font-weight: 400;
+  line-height: var(--lh);
+  color: #666;
+}
 h3 {
   font-family: var(--font-head);
   font-weight: 700;
@@ -267,6 +280,17 @@ nav[role="doc-toc"] a::after {
   margin-left: auto;
   padding-left: 1em;
 }
+/* 節の一言は、節の名前の下の行に小さく出す */
+nav[role="doc-toc"] a:has(span.sub) { flex-wrap: wrap; }
+nav[role="doc-toc"] a::after { order: 2; }
+nav[role="doc-toc"] span.sub {
+  order: 3;
+  flex-basis: 100%;
+  padding-left: 2.7em;
+  font-size: 7.5pt;
+  line-height: 1.5;
+  color: #666;
+}
 /* 大扉と奥付は目次に載せない */
 nav[role="doc-toc"] li:has(> a[href^="authoring/contents/titlepage"]),
 nav[role="doc-toc"] li:has(> a[href^="authoring/contents/colophon"]) { display: none; }
@@ -303,3 +327,164 @@ div.colophon p { text-indent: 0; }
 div.colophon table { margin: 0; font-size: 8.5pt; }
 div.colophon th, div.colophon td { border: none; padding: 0.5mm 4mm 0.5mm 0; }
 .rights { margin-top: 3mm; font-size: 8.5pt; }
+
+/* ==========================================================
+ * 紙面の見直し（2026-12-06 の案）。上の決まりを、ここで上書きする。
+ * やめるときは、この区切りから下を消せば元に戻る。
+ * ========================================================== */
+
+/* ---------- 2. 引用：左に灰色の罫、ゴシックで少し小さく ---------- */
+blockquote {
+  margin: calc(var(--lh) * 0.75) 0 calc(var(--lh) * 0.75) 1em;
+  padding: 0 0 0 3.5mm;
+  border-left: 2.4pt solid #b5b5b5;
+  font-family: var(--font-head);
+  font-size: 8.8pt;
+  break-inside: avoid;
+}
+blockquote > p { text-indent: 0; }
+
+/* ---------- 3. 図と表：番号を太く、表は横罫だけ ---------- */
+figure { margin: calc(var(--lh) * 1.25) 0; }
+figure.table figcaption,
+figure > figcaption { font-size: 8.5pt; line-height: 1.5; }
+figure > figcaption::before { font-weight: 700; }
+figure.table > figcaption { margin-bottom: 2.5mm; }
+figure:not(.table) > figcaption { margin-top: 3mm; }
+table {
+  font-family: var(--font-head);
+  border-top: 1.2pt solid var(--rule);
+  border-bottom: 1.2pt solid var(--rule);
+}
+th, td {
+  border: none;
+  border-bottom: 0.3pt solid #999;
+  padding: 1.4mm 3.5mm;
+}
+tbody tr:last-child > th, tbody tr:last-child > td { border-bottom: none; }
+thead th { background: none; border-bottom: 0.6pt solid var(--rule); }
+
+/* ==========================================================
+ * オライリーの技術書にならった紙面（2026-12-06 の案）。表紙がそのパロディなので、中も合わせる。
+ * 本文は黒と灰色で組み、表紙の帯のピンクを「1章」と目次にだけ使う。やめるときは、この区切りから下を消す。
+ * ========================================================== */
+:root {
+  --accent: #d46bc7;       /* 表紙の題名の帯の色 */
+  --accent-ink: #b0409f;   /* 文字に使う濃いめの色 */
+}
+
+/* ---------- 柱とノンブル：ページの上に罫を引き、小口側にページ番号 ---------- */
+@page {
+  margin-top: 24mm;
+  @bottom-center { content: none; }
+  @top-left   { content: ""; border-bottom: 0.4pt solid var(--rule); padding-bottom: 1.6mm; margin-bottom: 5mm; vertical-align: bottom; }
+  @top-center { content: ""; border-bottom: 0.4pt solid var(--rule); padding-bottom: 1.6mm; margin-bottom: 5mm; vertical-align: bottom; }
+  @top-right  { content: ""; border-bottom: 0.4pt solid var(--rule); padding-bottom: 1.6mm; margin-bottom: 5mm; vertical-align: bottom; }
+}
+@page :left {
+  @top-left {
+    content: counter(page) "\2002│\2002" string(chapter-title, first);
+    font-family: var(--font-head); font-weight: 700; font-size: 7.5pt; white-space: nowrap;
+  }
+}
+@page :right {
+  @top-right {
+    content: string(section-title, first) "\2002│\2002" counter(page);
+    font-family: var(--font-head); font-weight: 700; font-size: 7.5pt; white-space: nowrap;
+  }
+}
+/* 章の最初のページは、罫とページ番号だけ */
+@page :first {
+  @top-left { content: ""; }
+  @top-right { content: "│\2002" counter(page); font-family: var(--font-head); font-weight: 700; font-size: 7.5pt; }
+}
+@page :nth(1) {
+  @top-left { content: ""; }
+  @top-right { content: "│\2002" counter(page); font-family: var(--font-head); font-weight: 700; font-size: 7.5pt; }
+}
+@page cover-page {
+  @top-left { content: none; border: none; } @top-center { content: none; border: none; } @top-right { content: none; border: none; }
+}
+@page bare {
+  @top-left { content: none; border: none; } @top-center { content: none; border: none; } @top-right { content: none; border: none; }
+}
+
+/* ---------- 章の扉：灰色の「1章」と章題を右に寄せ、同じページから本文を始める ---------- */
+h1[data-chapter] {
+  margin: 9mm 0 16mm;
+  padding: 0;
+  border-bottom: none;
+  font-size: 20pt;
+  line-height: 1.3;
+  text-align: right;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+h1[data-chapter]::before {
+  content: counter(chapter) "章";
+  font-size: 20pt;
+  line-height: 1.3;
+  color: var(--accent);   /* 表紙の帯のピンク。印刷用は灰色 */
+  margin-bottom: 0;
+}
+h1[data-chapter="A"]::before, h1[data-chapter="B"]::before, h1[data-chapter="C"]::before {
+  content: "付録" counter(chapter, upper-alpha);
+}
+
+/* ---------- 節：少し大きくして、上を広く空ける ---------- */
+h2 { font-size: 12.5pt; margin-top: calc(var(--lh) * 1.75); }
+
+/* ---------- 目次（2026-12-06 に著者が「これで良さそう」と決めた形）：
+   CONTENTS の札、章の札、点のリーダー。ここだけ表紙の帯のピンクを使う。
+   印刷用（1色刷り）は print.css で --accent を灰色に替える ---------- */
+:root:has(nav[role="doc-toc"]) h1::before,
+nav[role="doc-toc"] > h2::before {
+  content: "CONTENTS";
+  display: block;
+  width: fit-content;
+  font-size: 7pt;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: #fff;
+  background: #222;
+  border-radius: 10pt;
+  padding: 2.2mm 4mm 2mm;
+  margin-bottom: 4mm;
+}
+nav[role="doc-toc"] > ol > li {
+  margin-top: 0;
+  padding: calc(var(--lh) * 0.7) 0 calc(var(--lh) * 0.6);
+  border-bottom: 0.4pt solid #bbb;
+}
+nav[role="doc-toc"] > ol > li > a { align-items: center; font-size: 11pt; margin-bottom: 1.5mm; }
+nav[role="doc-toc"] > ol > li > a[href^="authoring/contents/chapter"]::before {
+  content: "第" counter(toc-ch) "章";
+  font-size: 7.5pt;
+  line-height: 1;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 8pt;
+  padding: 1.6mm 2.6mm 1.5mm;
+  margin-right: 3mm;
+}
+nav[role="doc-toc"] > ol > li:has(> a[href^="authoring/contents/chapter"]) > ol > li > a::before {
+  color: var(--accent-ink);
+  font-family: var(--font-head);
+  font-size: 8.5pt;
+}
+nav[role="doc-toc"] > ol > li > ol > li { font-family: var(--font-head); font-size: 9pt; padding-left: 1em; }
+/* 点のリーダーとページ番号。リーダーは、節の名前とページ番号の間を埋める点線 */
+nav[role="doc-toc"] a::after {
+  content: target-counter(attr(href url), page);
+  flex: 1;
+  text-align: right;
+  margin-left: 0.8em;
+  padding-left: 0;
+  color: #333;
+  font-family: var(--font-head);
+  font-weight: 700;
+  background: radial-gradient(circle, #999 0.45pt, transparent 0.6pt) left 62% / 5pt 5pt repeat-x;
+  /* ページ番号の下には点を出さない */
+  -webkit-box-decoration-break: clone;
+}
+nav[role="doc-toc"] span.sub { padding-left: 3.1em; margin-bottom: 0.6mm; }

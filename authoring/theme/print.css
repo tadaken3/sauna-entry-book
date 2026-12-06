@@ -1,0 +1,5 @@
+/* 印刷用（1色刷り）。目次の差し色を灰色に替える。vivliostyle.print.config.js が book.css のあとに読む */
+:root {
+  --accent: #777;
+  --accent-ink: #333;
+}

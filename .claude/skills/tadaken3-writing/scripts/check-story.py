@@ -34,7 +34,8 @@ BOLD_LAST = re.compile(r'(\*\*[^*]+\*\*|<(b|strong)>[^<]+</(b|strong)>)[。！!]
 
 
 def heading_kind(text):
-    t = re.sub(r'\{[^}]*\}\s*$', '', text).strip()
+    t = re.sub(r'\s*<span class="sub"[^>]*></span>\s*', '', text)  # 見出しに添える一言は見ない
+    t = re.sub(r'\{[^}]*\}\s*$', '', t).strip()
     t = re.sub(r'^(第\s*\d+\s*章|序章|終章|\d+[.．])\s*', '', t).strip()
     t = re.sub(r'[。！!]+$', '', t)
     if t.endswith(('？', '?')):
@@ -102,7 +103,7 @@ def check(path, run_limit, num_limit):
         if m:
             flush(i)
             lv, kind = len(m.group(1)), heading_kind(m.group(2))
-            if '、' in re.sub(r'\{[^}]*\}\s*$', '', m.group(2)):
+            if '、' in re.sub(r'\{[^}]*\}\s*$', '', re.sub(r'\s*<span class="sub"[^>]*></span>\s*', '', m.group(2))):
                 out.append(f'{i}: 見出しに読点（{m.group(2)}）。読点を外し、節の中身が分かる見出しにする')
             for deeper in [k for k in prev if k > lv]:
                 del prev[deeper]         # 上の見出しが変わったら、下の階層の連続は切る

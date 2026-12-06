@@ -20,6 +20,7 @@
 | 表 | `<figure class="table" id="…">` の中に `<figcaption>表題</figcaption>` と Markdown の表 |
 | 写真 | `![キャプション](../images/chapterNN/ファイル名)`（原稿のファイルからの相対パス） |
 | 図解（SVG） | `@svg(chapterNN/ファイル名|キャプション)` を1行で（`.svg` は書かない）。前後を空行で区切る |
+| 節の見出しに添える一言 | `## 見出し <span class="sub" data-t="一言"></span>`（見出しの下に小さい灰色の字で入り、目次にも節の名前の下に出る。柱には出ない） |
 | コラム | `<div class="column">` の中に `<p class="column-title">見出し</p>` と本文 |
 | 著者向けのメモ・TODO | `<!-- … -->`（紙面には出ない。検査も読まない） |
 

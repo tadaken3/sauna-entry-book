@@ -44,7 +44,8 @@ def main(argv):
         if in_code:
             continue
         if line.startswith('#'):
-            h = re.sub(r'\{[^}]*\}\s*$', '', line.lstrip('# '))
+            h = re.sub(r'\s*<span class="sub"[^>]*></span>\s*', '', line.lstrip('# '))  # 見出しに添える一言は数えない
+            h = re.sub(r'\{[^}]*\}\s*$', '', h)
             h = re.sub(EN, 'A', h).replace(' ', '')
             if '、' in h and len(h) < 22:
                 hits.append(f'{i}: タメ（短い見出しの読点）: {line}')
