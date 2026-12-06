@@ -169,7 +169,7 @@ def sentences(text):
 
 
 CONFIG = 'authoring/vivliostyle.config.js'
-FRAME = ('authoring/contents/titlepage.md', 'authoring/contents/colophon.md')   # 本文ではないので検査しない
+FRAME = ('authoring/contents/titlepage.md', 'authoring/contents/feedback.md', 'authoring/contents/colophon.md')   # 本文ではないので検査しない
 
 
 def book_entries(config=CONFIG):
