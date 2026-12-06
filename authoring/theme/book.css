@@ -143,6 +143,17 @@ h1[data-chapter="B"] ~ section h2::before,
 h1[data-chapter="C"] ~ section h2::before {
   content: counter(chapter, upper-alpha) "." counter(section) "\3000";
 }
+/* 節の見出しに添える一言（<p class="sub">）。見出しのすぐ下に、小さく灰色で置く */
+h2:has(+ p.sub) { margin-bottom: 0; }
+p.sub {
+  font-family: var(--font-head);
+  font-size: 8.5pt;
+  line-height: var(--lh);
+  color: #666;
+  text-indent: 0;
+  margin: 0 0 calc(var(--lh) * 0.75);
+  break-after: avoid;
+}
 h3 {
   font-family: var(--font-head);
   font-weight: 700;
