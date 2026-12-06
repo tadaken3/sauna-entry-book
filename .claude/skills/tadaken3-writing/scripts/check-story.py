@@ -34,7 +34,8 @@ BOLD_LAST = re.compile(r'(\*\*[^*]+\*\*|<(b|strong)>[^<]+</(b|strong)>)[。！!]
 
 
 def heading_kind(text):
-    t = re.sub(r'\{[^}]*\}\s*$', '', text).strip()
+    t = re.sub(r'\s*<span class="sub"[^>]*></span>\s*', '', text)  # 見出しに添える一言は見ない
+    t = re.sub(r'\{[^}]*\}\s*$', '', t).strip()
     t = re.sub(r'^(第\s*\d+\s*章|序章|終章|\d+[.．])\s*', '', t).strip()
     t = re.sub(r'[。！!]+$', '', t)
     if t.endswith(('？', '?')):
