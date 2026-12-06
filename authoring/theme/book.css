@@ -333,33 +333,6 @@ div.colophon th, div.colophon td { border: none; padding: 0.5mm 4mm 0.5mm 0; }
  * やめるときは、この区切りから下を消せば元に戻る。
  * ========================================================== */
 
-/* ---------- 1. 章の扉：大きい灰色の章番号と、短い太い罫 ---------- */
-h1[data-chapter] {
-  margin: 6mm 0 calc(var(--lh) * 2.5);
-  padding-bottom: 5mm;
-  border-bottom: none;
-  font-size: 19pt;
-  position: relative;
-}
-h1[data-chapter]::before {
-  content: counter(chapter);
-  font-size: 54pt;
-  line-height: 1;
-  color: #b5b5b5;
-  margin-bottom: 5mm;
-}
-h1[data-chapter="A"]::before, h1[data-chapter="B"]::before, h1[data-chapter="C"]::before {
-  content: counter(chapter, upper-alpha);
-}
-h1[data-chapter]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 14mm;
-  border-bottom: 2.4pt solid var(--rule);
-}
-
 /* ---------- 2. 引用：左に灰色の罫、ゴシックで少し小さく ---------- */
 blockquote {
   margin: calc(var(--lh) * 0.75) 0 calc(var(--lh) * 0.75) 1em;
@@ -392,27 +365,78 @@ tbody tr:last-child > th, tbody tr:last-child > td { border-bottom: none; }
 thead th { background: none; border-bottom: 0.6pt solid var(--rule); }
 
 /* ==========================================================
- * 色と目次の案（2026-12-06）。表紙の帯のピンクを、本文の差し色に使う。
- * 印刷用（1色刷り）は print.css で --accent を灰色に替える。
- * やめるときは、この区切りから下を消す。
+ * オライリーの技術書にならった紙面（2026-12-06 の案）。表紙がそのパロディなので、中も合わせる。
+ * 色は使わず、黒と灰色だけで組む。やめるときは、この区切りから下を消す。
  * ========================================================== */
-:root {
-  --accent: #d46bc7;       /* 表紙の題名の帯の色。塗りに使う */
-  --accent-ink: #b0409f;   /* 文字に使う濃いめの色 */
-  --accent-soft: #f0c9eb;  /* 引用の罫など、薄く使う色 */
+
+/* ---------- 柱とノンブル：ページの上に罫を引き、小口側にページ番号 ---------- */
+@page {
+  margin-top: 24mm;
+  @bottom-center { content: none; }
+  @top-left   { content: ""; border-bottom: 0.4pt solid var(--rule); padding-bottom: 1.6mm; margin-bottom: 5mm; vertical-align: bottom; }
+  @top-center { content: ""; border-bottom: 0.4pt solid var(--rule); padding-bottom: 1.6mm; margin-bottom: 5mm; vertical-align: bottom; }
+  @top-right  { content: ""; border-bottom: 0.4pt solid var(--rule); padding-bottom: 1.6mm; margin-bottom: 5mm; vertical-align: bottom; }
+}
+@page :left {
+  @top-left {
+    content: counter(page) "\2002│\2002" string(chapter-title, first);
+    font-family: var(--font-head); font-weight: 700; font-size: 7.5pt; white-space: nowrap;
+  }
+}
+@page :right {
+  @top-right {
+    content: string(section-title, first) "\2002│\2002" counter(page);
+    font-family: var(--font-head); font-weight: 700; font-size: 7.5pt; white-space: nowrap;
+  }
+}
+/* 章の最初のページは、罫とページ番号だけ */
+@page :first {
+  @top-left { content: ""; }
+  @top-right { content: "│\2002" counter(page); font-family: var(--font-head); font-weight: 700; font-size: 7.5pt; }
+}
+@page :nth(1) {
+  @top-left { content: ""; }
+  @top-right { content: "│\2002" counter(page); font-family: var(--font-head); font-weight: 700; font-size: 7.5pt; }
+}
+@page cover-page {
+  @top-left { content: none; border: none; } @top-center { content: none; border: none; } @top-right { content: none; border: none; }
+}
+@page bare {
+  @top-left { content: none; border: none; } @top-center { content: none; border: none; } @top-right { content: none; border: none; }
 }
 
-/* 章の扉：CHAPTER の小さい字、差し色の章番号と短い罫 */
-h1[data-chapter]::before { color: var(--accent); }
-h1[data-chapter]::after { border-bottom-color: var(--accent); }
+/* ---------- 章の扉：灰色の「1章」と章題を右に寄せ、同じページから本文を始める ---------- */
+h1[data-chapter] {
+  margin: 9mm 0 16mm;
+  padding: 0;
+  border-bottom: none;
+  font-size: 20pt;
+  line-height: 1.3;
+  text-align: right;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+h1[data-chapter]::before {
+  content: counter(chapter) "章";
+  font-size: 20pt;
+  line-height: 1.3;
+  color: #8a8a8a;
+  margin-bottom: 0;
+}
+h1[data-chapter="A"]::before, h1[data-chapter="B"]::before, h1[data-chapter="C"]::before {
+  content: "付録" counter(chapter, upper-alpha);
+}
 
-/* 節・項の番号と記号 */
-h1[data-chapter] ~ section h2::before { color: var(--accent-ink); }
-h3::before { color: var(--accent); }
-blockquote { border-left-color: var(--accent-soft); }
-figure > figcaption::before { color: var(--accent-ink); }
+/* ---------- 節：少し大きくして、上を広く空ける ---------- */
+h2 { font-size: 12.5pt; margin-top: calc(var(--lh) * 1.75); }
 
-/* 目次 */
+/* ---------- 目次（2026-12-06 に著者が「これで良さそう」と決めた形）：
+   CONTENTS の札、章の札、点のリーダー。ここだけ表紙の帯のピンクを使う。
+   印刷用（1色刷り）は print.css で --accent を灰色に替える ---------- */
+:root {
+  --accent: #d46bc7;       /* 表紙の題名の帯の色 */
+  --accent-ink: #b0409f;   /* 文字に使う濃いめの色 */
+}
 :root:has(nav[role="doc-toc"]) h1::before,
 nav[role="doc-toc"] > h2::before {
   content: "CONTENTS";
@@ -464,54 +488,3 @@ nav[role="doc-toc"] a::after {
   -webkit-box-decoration-break: clone;
 }
 nav[role="doc-toc"] span.sub { padding-left: 3.1em; margin-bottom: 0.6mm; }
-
-/* ---------- 章の扉を1ページ使う案：表紙と同じ並び（赤い小さい字・ピンクの帯・緑の帯） ---------- */
-:root {
-  --cover-red: #d14f4f;
-  --cover-green: #2c6b42;
-}
-h1[data-chapter] {
-  break-after: page;
-  margin: 34mm 0 0;
-  padding: 9mm 7mm;
-  background: var(--accent);
-  color: #fff;
-  font-size: 21pt;
-  line-height: 1.35;
-  text-align: center;
-  text-wrap: balance;
-  word-break: auto-phrase;   /* 文節の切れ目で折り返す */
-}
-h1[data-chapter]::before {
-  position: absolute;
-  left: 0;
-  top: -11mm;
-  content: "CHAPTER " counter(chapter);
-  font-size: 10pt;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  color: var(--cover-red);
-  margin: 0;
-}
-h1[data-chapter="A"]::before, h1[data-chapter="B"]::before, h1[data-chapter="C"]::before {
-  content: "APPENDIX " counter(chapter, upper-alpha);
-}
-h1[data-chapter]::after {
-  left: 0;
-  right: 0;
-  width: auto;
-  bottom: auto;
-  top: 118mm;
-  height: 13mm;
-  border: none;
-  background: var(--cover-green);
-  content: "サウナ駆動開発 ── エンジニアのためのサウナ入門";
-  color: #fff;
-  font-size: 8pt;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  line-height: 13mm;
-  text-align: center;
-}
-/* 太字は、薄いピンクのマーカーを引く */
-strong { background: linear-gradient(transparent 62%, var(--accent-soft) 62%); }
