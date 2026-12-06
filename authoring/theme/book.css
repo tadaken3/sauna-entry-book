@@ -390,3 +390,128 @@ th, td {
 }
 tbody tr:last-child > th, tbody tr:last-child > td { border-bottom: none; }
 thead th { background: none; border-bottom: 0.6pt solid var(--rule); }
+
+/* ==========================================================
+ * 色と目次の案（2026-12-06）。表紙の帯のピンクを、本文の差し色に使う。
+ * 印刷用（1色刷り）は print.css で --accent を灰色に替える。
+ * やめるときは、この区切りから下を消す。
+ * ========================================================== */
+:root {
+  --accent: #d46bc7;       /* 表紙の題名の帯の色。塗りに使う */
+  --accent-ink: #b0409f;   /* 文字に使う濃いめの色 */
+  --accent-soft: #f0c9eb;  /* 引用の罫など、薄く使う色 */
+}
+
+/* 章の扉：CHAPTER の小さい字、差し色の章番号と短い罫 */
+h1[data-chapter]::before { color: var(--accent); }
+h1[data-chapter]::after { border-bottom-color: var(--accent); }
+
+/* 節・項の番号と記号 */
+h1[data-chapter] ~ section h2::before { color: var(--accent-ink); }
+h3::before { color: var(--accent); }
+blockquote { border-left-color: var(--accent-soft); }
+figure > figcaption::before { color: var(--accent-ink); }
+
+/* 目次 */
+:root:has(nav[role="doc-toc"]) h1::before,
+nav[role="doc-toc"] > h2::before {
+  content: "CONTENTS";
+  display: block;
+  width: fit-content;
+  font-size: 7pt;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: #fff;
+  background: #222;
+  border-radius: 10pt;
+  padding: 2.2mm 4mm 2mm;
+  margin-bottom: 4mm;
+}
+nav[role="doc-toc"] > ol > li {
+  margin-top: 0;
+  padding: calc(var(--lh) * 0.7) 0 calc(var(--lh) * 0.6);
+  border-bottom: 0.4pt solid #bbb;
+}
+nav[role="doc-toc"] > ol > li > a { align-items: center; font-size: 11pt; margin-bottom: 1.5mm; }
+nav[role="doc-toc"] > ol > li > a[href^="authoring/contents/chapter"]::before {
+  content: "第" counter(toc-ch) "章";
+  font-size: 7.5pt;
+  line-height: 1;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 8pt;
+  padding: 1.6mm 2.6mm 1.5mm;
+  margin-right: 3mm;
+}
+nav[role="doc-toc"] > ol > li:has(> a[href^="authoring/contents/chapter"]) > ol > li > a::before {
+  color: var(--accent-ink);
+  font-family: var(--font-head);
+  font-size: 8.5pt;
+}
+nav[role="doc-toc"] > ol > li > ol > li { font-family: var(--font-head); font-size: 9pt; padding-left: 1em; }
+/* 点のリーダーとページ番号。リーダーは、節の名前とページ番号の間を埋める点線 */
+nav[role="doc-toc"] a::after {
+  content: target-counter(attr(href url), page);
+  flex: 1;
+  text-align: right;
+  margin-left: 0.8em;
+  padding-left: 0;
+  color: #333;
+  font-family: var(--font-head);
+  font-weight: 700;
+  background: radial-gradient(circle, #999 0.45pt, transparent 0.6pt) left 62% / 5pt 5pt repeat-x;
+  /* ページ番号の下には点を出さない */
+  -webkit-box-decoration-break: clone;
+}
+nav[role="doc-toc"] span.sub { padding-left: 3.1em; margin-bottom: 0.6mm; }
+
+/* ---------- 章の扉を1ページ使う案：表紙と同じ並び（赤い小さい字・ピンクの帯・緑の帯） ---------- */
+:root {
+  --cover-red: #d14f4f;
+  --cover-green: #2c6b42;
+}
+h1[data-chapter] {
+  break-after: page;
+  margin: 34mm 0 0;
+  padding: 9mm 7mm;
+  background: var(--accent);
+  color: #fff;
+  font-size: 21pt;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  word-break: auto-phrase;   /* 文節の切れ目で折り返す */
+}
+h1[data-chapter]::before {
+  position: absolute;
+  left: 0;
+  top: -11mm;
+  content: "CHAPTER " counter(chapter);
+  font-size: 10pt;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--cover-red);
+  margin: 0;
+}
+h1[data-chapter="A"]::before, h1[data-chapter="B"]::before, h1[data-chapter="C"]::before {
+  content: "APPENDIX " counter(chapter, upper-alpha);
+}
+h1[data-chapter]::after {
+  left: 0;
+  right: 0;
+  width: auto;
+  bottom: auto;
+  top: 118mm;
+  height: 13mm;
+  border: none;
+  background: var(--cover-green);
+  content: "サウナ駆動開発 ── エンジニアのためのサウナ入門";
+  color: #fff;
+  font-size: 8pt;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 13mm;
+  text-align: center;
+}
+/* 太字は、薄いピンクのマーカーを引く */
+strong { background: linear-gradient(transparent 62%, var(--accent-soft) 62%); }
