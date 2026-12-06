@@ -329,6 +329,9 @@ div.colophon table { margin: 0; font-size: 8.5pt; }
 div.colophon th, div.colophon td { border: none; padding: 0.5mm 4mm 0.5mm 0; }
 .rights { margin-top: 3mm; font-size: 8.5pt; }
 
+/* はじめにの署名 */
+.preface-sign { text-indent: 0; text-align: right; margin-top: calc(var(--lh) * 0.5); }
+
 /* 感想のお願い（奥付の前の右ページ） */
 :root.feedback body { break-before: right; }
 div.feedback { margin: 18mm 6mm 0; padding: 12mm 8mm 14mm; border: 0.6pt solid var(--rule); text-align: center; font-family: var(--font-head); }
