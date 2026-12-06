@@ -143,16 +143,18 @@ h1[data-chapter="B"] ~ section h2::before,
 h1[data-chapter="C"] ~ section h2::before {
   content: counter(chapter, upper-alpha) "." counter(section) "\3000";
 }
-/* 節の見出しに添える一言（<p class="sub">）。見出しのすぐ下に、小さく灰色で置く */
-h2:has(+ p.sub) { margin-bottom: 0; }
-p.sub {
-  font-family: var(--font-head);
+/* 節の見出しに添える一言。## 見出し <span class="sub" data-t="一言"></span> と書く。
+   一言は data-t に入れて CSS で出すので、柱と見出しの id には入らない。目次には一緒に出る */
+span.sub::after { content: attr(data-t); }
+h2:has(span.sub) { break-inside: avoid; }
+h2 span.sub {
+  display: block;
+  break-before: avoid;
+  break-after: avoid;
   font-size: 8.5pt;
+  font-weight: 400;
   line-height: var(--lh);
   color: #666;
-  text-indent: 0;
-  margin: 0 0 calc(var(--lh) * 0.75);
-  break-after: avoid;
 }
 h3 {
   font-family: var(--font-head);
@@ -277,6 +279,17 @@ nav[role="doc-toc"] a::after {
   content: target-counter(attr(href url), page);
   margin-left: auto;
   padding-left: 1em;
+}
+/* 節の一言は、節の名前の下の行に小さく出す */
+nav[role="doc-toc"] a:has(span.sub) { flex-wrap: wrap; }
+nav[role="doc-toc"] a::after { order: 2; }
+nav[role="doc-toc"] span.sub {
+  order: 3;
+  flex-basis: 100%;
+  padding-left: 2.7em;
+  font-size: 7.5pt;
+  line-height: 1.5;
+  color: #666;
 }
 /* 大扉と奥付は目次に載せない */
 nav[role="doc-toc"] li:has(> a[href^="authoring/contents/titlepage"]),
