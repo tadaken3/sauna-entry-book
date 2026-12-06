@@ -41,6 +41,7 @@ module.exports = {
     'authoring/contents/chapter02.md',   // 第2章 サウナは我慢大会ではない（2026-12-05 採用）
     'authoring/contents/chapter03.md',
     'authoring/contents/chapter04.md',   // 第4章 サウナ駆動開発という開発スタイル（2026-12-06 下書き）
+    'authoring/contents/chapter05.md',   // 第5章 ホームサウナを決める（2026-12-06 下書き）
     'authoring/contents/colophon.md',
   ],
 };
