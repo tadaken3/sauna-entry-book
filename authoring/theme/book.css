@@ -327,3 +327,66 @@ div.colophon p { text-indent: 0; }
 div.colophon table { margin: 0; font-size: 8.5pt; }
 div.colophon th, div.colophon td { border: none; padding: 0.5mm 4mm 0.5mm 0; }
 .rights { margin-top: 3mm; font-size: 8.5pt; }
+
+/* ==========================================================
+ * 紙面の見直し（2026-12-06 の案）。上の決まりを、ここで上書きする。
+ * やめるときは、この区切りから下を消せば元に戻る。
+ * ========================================================== */
+
+/* ---------- 1. 章の扉：大きい灰色の章番号と、短い太い罫 ---------- */
+h1[data-chapter] {
+  margin: 6mm 0 calc(var(--lh) * 2.5);
+  padding-bottom: 5mm;
+  border-bottom: none;
+  font-size: 19pt;
+  position: relative;
+}
+h1[data-chapter]::before {
+  content: counter(chapter);
+  font-size: 54pt;
+  line-height: 1;
+  color: #b5b5b5;
+  margin-bottom: 5mm;
+}
+h1[data-chapter="A"]::before, h1[data-chapter="B"]::before, h1[data-chapter="C"]::before {
+  content: counter(chapter, upper-alpha);
+}
+h1[data-chapter]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 14mm;
+  border-bottom: 2.4pt solid var(--rule);
+}
+
+/* ---------- 2. 引用：左に灰色の罫、ゴシックで少し小さく ---------- */
+blockquote {
+  margin: calc(var(--lh) * 0.75) 0 calc(var(--lh) * 0.75) 1em;
+  padding: 0 0 0 3.5mm;
+  border-left: 2.4pt solid #b5b5b5;
+  font-family: var(--font-head);
+  font-size: 8.8pt;
+  break-inside: avoid;
+}
+blockquote > p { text-indent: 0; }
+
+/* ---------- 3. 図と表：番号を太く、表は横罫だけ ---------- */
+figure { margin: calc(var(--lh) * 1.25) 0; }
+figure.table figcaption,
+figure > figcaption { font-size: 8.5pt; line-height: 1.5; }
+figure > figcaption::before { font-weight: 700; }
+figure.table > figcaption { margin-bottom: 2.5mm; }
+figure:not(.table) > figcaption { margin-top: 3mm; }
+table {
+  font-family: var(--font-head);
+  border-top: 1.2pt solid var(--rule);
+  border-bottom: 1.2pt solid var(--rule);
+}
+th, td {
+  border: none;
+  border-bottom: 0.3pt solid #999;
+  padding: 1.4mm 3.5mm;
+}
+tbody tr:last-child > th, tbody tr:last-child > td { border-bottom: none; }
+thead th { background: none; border-bottom: 0.6pt solid var(--rule); }
