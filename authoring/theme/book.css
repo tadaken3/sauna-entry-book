@@ -258,8 +258,9 @@ span.footnote {
 
 /* ---------- 目次（Vivliostyle が生成する nav） ---------- */
 nav#toc, nav[role="doc-toc"] { page: bare; }
-nav[role="doc-toc"] h2,
-:root:has(nav[role="doc-toc"]) h1 {
+/* Vivliostyle は目次の手前に書名を h1 で出力する。目次の見出しには nav 内の h2 を使う。 */
+:root:has(nav[role="doc-toc"]) body > h1 { display: none; }
+nav[role="doc-toc"] h2 {
   font-family: var(--font-head);
   font-size: 18pt;
   margin: 12mm 0 calc(var(--lh) * 2);
@@ -437,7 +438,6 @@ h2 { font-size: 12.5pt; margin-top: calc(var(--lh) * 1.75); }
 /* ---------- 目次（2026-12-06 に著者が「これで良さそう」と決めた形）：
    CONTENTS の札、章の札、点のリーダー。ここだけ表紙の帯のピンクを使う。
    印刷用（1色刷り）は print.css で --accent を灰色に替える ---------- */
-:root:has(nav[role="doc-toc"]) h1::before,
 nav[role="doc-toc"] > h2::before {
   content: "CONTENTS";
   display: block;

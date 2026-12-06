@@ -4,7 +4,9 @@ const base = require('./vivliostyle.config.js');
 
 module.exports = {
   ...base,
-  entry: base.entry.filter((e) => !(typeof e === 'object' && e.rel === 'cover')),
+  entry: base.entry
+    .filter((entry) => entry.rel !== 'cover')
+    .map((entry) => entry.rel === 'contents' ? { ...entry, pageBreakBefore: 'right' } : entry),
   theme: [base.theme, 'authoring/theme/print.css'],   // 1色刷りなので、差し色を灰色に替える
   cover: undefined,
   output: 'build/sauna-entry-book-print.pdf',
