@@ -414,7 +414,7 @@ h1[data-chapter] {
   margin: 9mm 0 16mm;
   padding: 0;
   border-bottom: none;
-  font-size: 20pt;
+  font-size: 19pt;   /* 16字の章題が1行に入る大きさ */
   line-height: 1.3;
   text-align: right;
   text-wrap: balance;
