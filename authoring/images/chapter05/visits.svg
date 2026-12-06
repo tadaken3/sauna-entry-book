@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" role="img" aria-label="サ活の多い施設の回数。サウナ横綱 本川越店12回、蔵の湯 鶴ヶ島店8回、朝霞サウナ 和7回、あづま湯5回、KASHIBA5回">
+  <text x="236" y="49" font-size="19" text-anchor="end" fill="#222">サウナ横綱 本川越店</text>
+  <rect x="250" y="22" width="336" height="38" fill="#555" stroke="#222" stroke-width="1.5"/>
+  <text x="598" y="49" font-size="20" font-weight="bold" fill="#222">12回</text>
+  <text x="236" y="103" font-size="19" text-anchor="end" fill="#222">蔵の湯 鶴ヶ島店</text>
+  <rect x="250" y="76" width="224" height="38" fill="#c8c8c8" stroke="#222" stroke-width="1.5"/>
+  <text x="486" y="103" font-size="20" font-weight="bold" fill="#222">8回</text>
+  <text x="236" y="157" font-size="19" text-anchor="end" fill="#222">朝霞サウナ 和</text>
+  <rect x="250" y="130" width="196" height="38" fill="#c8c8c8" stroke="#222" stroke-width="1.5"/>
+  <text x="458" y="157" font-size="20" font-weight="bold" fill="#222">7回</text>
+  <text x="236" y="211" font-size="19" text-anchor="end" fill="#222">あづま湯</text>
+  <rect x="250" y="184" width="140" height="38" fill="#c8c8c8" stroke="#222" stroke-width="1.5"/>
+  <text x="402" y="211" font-size="20" font-weight="bold" fill="#222">5回</text>
+  <text x="236" y="265" font-size="19" text-anchor="end" fill="#222">KASHIBA</text>
+  <rect x="250" y="238" width="140" height="38" fill="#c8c8c8" stroke="#222" stroke-width="1.5"/>
+  <text x="402" y="265" font-size="20" font-weight="bold" fill="#222">5回</text>
+  <path d="M250,12 L250,290" stroke="#222" stroke-width="2.5" fill="none"/>
+</svg>
