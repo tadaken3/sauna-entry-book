@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" role="img" aria-label="頭の中をメモリにたとえた図。仕事中は考え事でいっぱい、サウナ室で回収され、戻ったあとは空きができる">
+  <g stroke="#222" stroke-width="2">
+    <rect x="4" y="50" width="188" height="170" rx="12" fill="#ffffff"/>
+    <rect x="236" y="50" width="188" height="170" rx="12" fill="#ededed"/>
+    <rect x="468" y="50" width="188" height="170" rx="12" fill="#ffffff"/>
+  </g>
+  <g stroke="#222" stroke-width="1.5">
+    <rect x="17" y="110" width="36" height="36" rx="4" fill="#8a8a8a"/>
+    <rect x="59" y="110" width="36" height="36" rx="4" fill="#8a8a8a"/>
+    <rect x="101" y="110" width="36" height="36" rx="4" fill="#8a8a8a"/>
+    <rect x="143" y="110" width="36" height="36" rx="4" fill="#8a8a8a"/>
+    <rect x="17" y="152" width="36" height="36" rx="4" fill="#8a8a8a"/>
+    <rect x="59" y="152" width="36" height="36" rx="4" fill="#8a8a8a"/>
+    <rect x="101" y="152" width="36" height="36" rx="4" fill="#8a8a8a"/>
+    <rect x="143" y="152" width="36" height="36" rx="4" fill="#ffffff"/>
+    <rect x="249" y="110" width="36" height="36" rx="4" fill="#8a8a8a"/>
+    <rect x="291" y="110" width="36" height="36" rx="4" fill="#8a8a8a"/>
+    <rect x="333" y="110" width="36" height="36" rx="4" fill="#ffffff"/>
+    <rect x="375" y="110" width="36" height="36" rx="4" fill="#ffffff"/>
+    <rect x="249" y="152" width="36" height="36" rx="4" fill="#ffffff"/>
+    <rect x="291" y="152" width="36" height="36" rx="4" fill="#8a8a8a"/>
+    <rect x="333" y="152" width="36" height="36" rx="4" fill="#ffffff"/>
+    <rect x="375" y="152" width="36" height="36" rx="4" fill="#ffffff"/>
+    <rect x="481" y="110" width="36" height="36" rx="4" fill="#8a8a8a"/>
+    <rect x="523" y="110" width="36" height="36" rx="4" fill="#ffffff"/>
+    <rect x="565" y="110" width="36" height="36" rx="4" fill="#ffffff"/>
+    <rect x="607" y="110" width="36" height="36" rx="4" fill="#ffffff"/>
+    <rect x="481" y="152" width="36" height="36" rx="4" fill="#ffffff"/>
+    <rect x="523" y="152" width="36" height="36" rx="4" fill="#ffffff"/>
+    <rect x="565" y="152" width="36" height="36" rx="4" fill="#ffffff"/>
+    <rect x="607" y="152" width="36" height="36" rx="4" fill="#ffffff"/>
+  </g>
+  <g fill="none" stroke="#222" stroke-width="2.5">
+    <path d="M196,135 L222,135"/>
+    <path d="M428,135 L454,135"/>
+  </g>
+  <g>
+    <path d="M232,135 L219,127.8 L219,142.2 Z" fill="#222" stroke="none"/>
+    <path d="M464,135 L451,127.8 L451,142.2 Z" fill="#222" stroke="none"/>
+  </g>
+  <g fill="#111" text-anchor="middle">
+    <text x="98" y="32" font-size="22" font-weight="700">仕事中</text>
+    <text x="330" y="32" font-size="22" font-weight="700">サウナ室</text>
+    <text x="562" y="32" font-size="22" font-weight="700">戻ったあと</text>
+    <text x="98" y="256" font-size="17">考え事で</text>
+    <text x="98" y="280" font-size="17">いっぱい</text>
+    <text x="330" y="256" font-size="17">考えない時間に</text>
+    <text x="330" y="280" font-size="17">回収される</text>
+    <text x="562" y="256" font-size="17">いまの作業に</text>
+    <text x="562" y="280" font-size="17">使える</text>
+  </g>
+</svg>

@@ -488,3 +488,6 @@ nav[role="doc-toc"] a::after {
   -webkit-box-decoration-break: clone;
 }
 nav[role="doc-toc"] span.sub { padding-left: 3.1em; margin-bottom: 0.6mm; }
+
+/* 表の1列目（日付や項目の名前）は折り返さない */
+tbody td:first-child, tbody th:first-child { white-space: nowrap; }
