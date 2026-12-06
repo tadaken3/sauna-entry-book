@@ -79,3 +79,12 @@ TODO: 印刷所が決まったら、その指定に合わせて確定する。
 本文から参照するときは `@<img>{set-cycle}`。`//image` と `@<img>` でつづりが違う。
 
 **ファイルを置く前に `//image` を書くとビルドが落ちる**。画像を用意してから記法を書くこと。原稿には `#@#` コメントで挿入位置と記法を用意してある。
+
+## 奥付の QR コード
+
+`authoring/images/colophon/profile-qr.svg` は、著者のプロフィールページ https://tadaken3.github.io/apps/ の QR コード（2026-12-06 作成）。URL を変えるときは作り直す。
+
+```bash
+pip install segno
+python3 -c "import segno; segno.make('https://tadaken3.github.io/apps/', error='m').save('authoring/images/colophon/profile-qr.svg', scale=1, border=2, xmldecl=False, nl=False)"
+```

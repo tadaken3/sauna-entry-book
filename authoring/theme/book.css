@@ -328,6 +328,18 @@ div.colophon table { margin: 0; font-size: 8.5pt; }
 div.colophon th, div.colophon td { border: none; padding: 0.5mm 4mm 0.5mm 0; }
 .rights { margin-top: 3mm; font-size: 8.5pt; }
 
+/* 著者紹介（奥付と同じページの上に置く） */
+div.author-profile { padding-top: 8mm; }
+div.author-profile p { text-indent: 0; }
+.profile-head { font-family: var(--font-head); font-weight: 700; font-size: 11pt; padding-bottom: 2mm; border-bottom: 0.6pt solid var(--rule); margin-bottom: 4mm; }
+.profile-body { display: flex; gap: 6mm; align-items: flex-start; }
+.profile-text { flex: 1; font-size: 8.5pt; line-height: 1.7; }
+.profile-text p + p { margin-top: 1.5mm; }
+.profile-name { font-family: var(--font-head); font-weight: 700; font-size: 10pt; margin-bottom: 1.5mm; }
+.profile-qr { width: 26mm; text-align: center; }
+.profile-qr img { display: block; width: 24mm; height: 24mm; margin: 0 auto; image-rendering: pixelated; }
+.profile-qr p { font-family: var(--font-head); font-size: 6pt; line-height: 1.4; margin-top: 1mm; }
+
 /* ==========================================================
  * 紙面の見直し（2026-12-06 の案）。上の決まりを、ここで上書きする。
  * やめるときは、この区切りから下を消せば元に戻る。
