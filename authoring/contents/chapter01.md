@@ -33,7 +33,7 @@
 > サイボクにある温泉施設。露天風呂もあり整う。ご飯もサイボクなのでめちゃうまい。
 
 <figure>
-  <img src="../images/chapter01/kachofugetsu-post.jpg" alt="サウナイキタイに投稿した花鳥風月の記録。そばと天ぷらの写真がついている" style="display: block; margin: 0 auto; width: 35%; height: auto; max-height: none;" />
+  <img src="../images/chapter01/kachofugetsu-post.jpg" alt="サウナイキタイに投稿した花鳥風月の記録。そばと天ぷらの写真がついている" style="display: block; margin: 0 auto; width: 31%; height: auto; max-height: none;" />
   <figcaption>花鳥風月に行った日の記録（あとからサウナイキタイに投稿したもの）</figcaption>
 </figure>
 
