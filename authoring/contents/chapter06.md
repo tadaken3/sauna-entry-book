@@ -72,16 +72,16 @@
 いちばん多いのは「MOKU」というタオルです。薄くて軽く、すぐ乾きます。施設のロゴ入りが売っていて、つい集めたくなります。
 
 <figure>
-  <img src="../images/chapter06/moku.jpg" alt="畳んだMOKUのタオルが4枚。それぞれ別の施設の刺繍が入っている" style="display: block; margin: 0 auto; width: 56%; height: auto; max-height: none;" />
+  <img src="../images/chapter06/moku.jpg" alt="畳んだMOKUのタオルが4枚。それぞれ別の施設の刺繍が入っている" style="display: block; margin: 0 auto; width: 40%; height: auto; max-height: none;" />
   <figcaption>ボクのMOKU。施設ごとのロゴが入っている</figcaption>
 </figure>
 
 「サウナパスポート」という手帳には、行った施設のステッカーを貼っています。サウナ東京や草加健康センター、ホームのサウナ横綱も並んでいます。
 
-<!-- 2026-12-06 著者がサウナパスポートの写真を貼った（表紙と、ステッカーの見開き）。見開きだけ使った -->
+<!-- 2026-12-06 著者がサウナパスポートの写真を貼った（表紙と、ステッカーの見開き）。はじめは見開きだけ使い、著者の「表紙も横に」で2枚を横に並べた -->
 <figure>
-  <img src="../images/chapter06/sauna-passport.jpg" alt="手帳の見開きに、施設のステッカーが8枚。サウナ東京、草加健康センター、サウナ横綱などが貼ってある" style="display: block; margin: 0 auto; width: 56%; height: auto; max-height: none;" />
-  <figcaption>サウナパスポートに貼った施設のステッカー</figcaption>
+  <img src="../images/chapter06/sauna-passport.jpg" alt="左は青緑の表紙で、金の文字で「日本国 蒸浴券 SAUNA PASSPORT」とある。右は見開きに貼った施設のステッカー8枚" style="display: block; margin: 0 auto; width: 84%; height: auto; max-height: none;" />
+  <figcaption>サウナパスポート。左が表紙、右が施設のステッカーを貼ったページ</figcaption>
 </figure>
 
 ### ハットは気分と行き先で変える
