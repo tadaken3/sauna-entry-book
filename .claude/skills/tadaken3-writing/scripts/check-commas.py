@@ -73,7 +73,9 @@ def main(argv):
             if run > o['--run']:
                 hits.append(f'{i}: 詰まり（読点なしで{run}字）: {s}')
     avg = n_char / max(1, n_comma)
-    if avg < o['--min']:
+    if n_char == 0:
+        pass   # 本文がまだ無い原稿（欄だけ用意した「あとがき」など）は、全体の読点を測らない
+    elif avg < o['--min']:
         hits.append(f'全体: 打ちすぎ（読点1つあたり{avg:.1f}字。{o["--min"]}字以上にする）')
     elif avg > o['--max']:
         hits.append(f'全体: 削りすぎ（読点1つあたり{avg:.1f}字。{o["--max"]}字以下にする）')
