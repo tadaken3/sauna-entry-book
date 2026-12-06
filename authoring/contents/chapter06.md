@@ -72,7 +72,7 @@
 いちばん多いのは「MOKU」というタオルです。薄くて軽く、すぐ乾きます。施設のロゴ入りが売っていて、つい集めたくなります。
 
 <figure>
-  <img src="../images/chapter06/moku.jpg" alt="畳んだMOKUのタオルが4枚。それぞれ別の施設の刺繍が入っている" style="display: block; margin: 0 auto; width: 40%; height: auto; max-height: none;" />
+  <img src="../images/chapter06/moku.jpg" alt="畳んだMOKUのタオルが4枚。それぞれ別の施設の刺繍が入っている" style="display: block; margin: 0 auto; width: 46%; height: auto; max-height: none;" />
   <figcaption>ボクのMOKU。施設ごとのロゴが入っている</figcaption>
 </figure>
 
