@@ -42,6 +42,7 @@ module.exports = {
     'authoring/contents/chapter03.md',
     'authoring/contents/chapter04.md',   // 第4章 サウナ駆動開発という開発スタイル（2026-12-06 下書き）
     'authoring/contents/chapter05.md',   // 第5章 ホームサウナを決める（2026-12-06 下書き）
+    'authoring/contents/chapter06.md',
     'authoring/contents/colophon.md',
   ],
 };
