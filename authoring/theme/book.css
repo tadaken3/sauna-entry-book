@@ -366,8 +366,12 @@ thead th { background: none; border-bottom: 0.6pt solid var(--rule); }
 
 /* ==========================================================
  * オライリーの技術書にならった紙面（2026-12-06 の案）。表紙がそのパロディなので、中も合わせる。
- * 色は使わず、黒と灰色だけで組む。やめるときは、この区切りから下を消す。
+ * 本文は黒と灰色で組み、表紙の帯のピンクを「1章」と目次にだけ使う。やめるときは、この区切りから下を消す。
  * ========================================================== */
+:root {
+  --accent: #d46bc7;       /* 表紙の題名の帯の色 */
+  --accent-ink: #b0409f;   /* 文字に使う濃いめの色 */
+}
 
 /* ---------- 柱とノンブル：ページの上に罫を引き、小口側にページ番号 ---------- */
 @page {
@@ -420,7 +424,7 @@ h1[data-chapter]::before {
   content: counter(chapter) "章";
   font-size: 20pt;
   line-height: 1.3;
-  color: #8a8a8a;
+  color: var(--accent);   /* 表紙の帯のピンク。印刷用は灰色 */
   margin-bottom: 0;
 }
 h1[data-chapter="A"]::before, h1[data-chapter="B"]::before, h1[data-chapter="C"]::before {
@@ -433,10 +437,6 @@ h2 { font-size: 12.5pt; margin-top: calc(var(--lh) * 1.75); }
 /* ---------- 目次（2026-12-06 に著者が「これで良さそう」と決めた形）：
    CONTENTS の札、章の札、点のリーダー。ここだけ表紙の帯のピンクを使う。
    印刷用（1色刷り）は print.css で --accent を灰色に替える ---------- */
-:root {
-  --accent: #d46bc7;       /* 表紙の題名の帯の色 */
-  --accent-ink: #b0409f;   /* 文字に使う濃いめの色 */
-}
 :root:has(nav[role="doc-toc"]) h1::before,
 nav[role="doc-toc"] > h2::before {
   content: "CONTENTS";
