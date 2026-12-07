@@ -27,7 +27,7 @@
 最近行って印象に残っているのは、やっぱりサウナ東京です。ベタですが、何よりもサウナがすごい。ひとつの施設の中に、まったく違うサウナ室が並んでいます。
 
 <figure>
-  <img src="../images/chapter06/sauna-tokyo.jpg" alt="黒い建物の入口に、丸に東の字と SAUNA TOKYO の文字が入った、白い大きな幕が2枚かかっている" style="display: block; margin: 0 auto; width: 56%; height: auto; max-height: none;" />
+  <img src="../images/chapter06/sauna-tokyo.jpg" alt="黒い建物の入口に、丸に東の字と SAUNA TOKYO の文字が入った、白い大きな幕が2枚かかっている" style="display: block; margin: 0 auto; width: 48%; height: auto; max-height: none;" />
   <figcaption>サウナ東京の入口（2026年7月18日）</figcaption>
 </figure>
 
