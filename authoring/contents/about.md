@@ -53,4 +53,4 @@
 
 間違いに気づいたら、GitHub の Issue か Pull Request[^repo]で知らせてもらえるとうれしいです。
 
-[^repo]: この本の原稿を置いているリポジトリ（github.com/tadaken3/sauna-entry-book）。著者の X（@KenT_code3）でも受け付けています。
+[^repo]: この本の原稿を置いているリポジトリ（github.com/tadaken3/sauna-entry-book）。
