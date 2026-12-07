@@ -518,3 +518,39 @@ nav[role="doc-toc"] span.sub { padding-left: 3.1em; margin-bottom: 0.6mm; }
 
 /* 表の1列目（日付や項目の名前）は折り返さない */
 tbody td:first-child, tbody th:first-child { white-space: nowrap; }
+
+/* ---------- コラム（2026-12-07 の見直し）：上下に太い罫、薄い灰色の地、ゴシックで少し小さく ----------
+ * 表と同じ「上下の太い罫」でそろえ、枠で囲むのをやめた。「COLUMN」の小さな見出しだけ差し色（印刷用は灰色）。
+ * 章末の1ページに単独で置く想定。やめるときは、この区切りを消せば上の枠つきの形に戻る。 */
+div.column {
+  border: none;
+  border-top: 1.2pt solid var(--rule);
+  border-bottom: 1.2pt solid var(--rule);
+  background: #f4f4f4;
+  margin: 3mm 0 0;   /* 柱の罫と二重に見えないよう、少し離す */
+  padding: 5.5mm 6mm 6.5mm;
+  font-family: var(--font-head);
+  font-size: 8.8pt;
+  line-height: 15pt;
+}
+div.column > p { text-indent: 1em; }
+div.column > p.column-title {
+  text-indent: 0;
+  font-size: 12.5pt;
+  line-height: 1.4;
+  margin: 0 0 4mm;
+  padding-bottom: 3mm;
+  border-bottom: 0.4pt solid #999;
+}
+div.column > p.column-title::before {
+  content: "COLUMN";
+  display: block;
+  font-size: 7pt;
+  line-height: 1.4;
+  letter-spacing: 0.28em;
+  color: var(--accent-ink);
+  margin-bottom: 1.2mm;
+}
+div.column > p.placeholder { color: #777; }
+div.column figure { margin: 4mm 0; }
+div.column strong { font-weight: 700; }
