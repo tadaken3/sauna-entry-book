@@ -45,7 +45,7 @@ npm run check         # 原稿と設定の食い違い（check-required.py）と
 
 クラウドの環境で Vivliostyle が Chromium を取りに行けないときは、`-- --executable-browser /opt/pw-browsers/chromium-*/chrome-linux64/chrome` を足す。
 
-クラウドの環境の接続先は絞ってある（tadaken3.hatenablog.jp、sauna-ikitai.com、bestsaunahat.com、sauna.or.jp、speakerdeck.com）。sauna-ikitai.com は CAPTCHA で自動では読めないので、サ活は `parts/data/` の CSV を使う。
+クラウドの環境の接続先は絞ってある（tadaken3.hatenablog.jp、sauna-ikitai.com、bestsaunahat.com、sauna.or.jp、speakerdeck.com、note.com、sauna-yokozuna.com、king-and-queen.site、tadaken3.github.io）。sauna-ikitai.com は CAPTCHA で自動では読めないので、サ活は `parts/data/` の CSV を使う。
 
 ## ネタ記録
 作業の区切りで `neta/YYYY-MM-DD.md` に追記し、作業と一緒にコミットすること：

@@ -258,8 +258,9 @@ span.footnote {
 
 /* ---------- 目次（Vivliostyle が生成する nav） ---------- */
 nav#toc, nav[role="doc-toc"] { page: bare; }
-nav[role="doc-toc"] h2,
-:root:has(nav[role="doc-toc"]) h1 {
+/* Vivliostyle は目次の手前に書名を h1 で出力する。目次の見出しには nav 内の h2 を使う。 */
+:root:has(nav[role="doc-toc"]) body > h1 { display: none; }
+nav[role="doc-toc"] h2 {
   font-family: var(--font-head);
   font-size: 18pt;
   margin: 12mm 0 calc(var(--lh) * 2);
@@ -293,6 +294,7 @@ nav[role="doc-toc"] span.sub {
 }
 /* 大扉と奥付は目次に載せない */
 nav[role="doc-toc"] li:has(> a[href^="authoring/contents/titlepage"]),
+nav[role="doc-toc"] li:has(> a[href^="authoring/contents/feedback"]),
 nav[role="doc-toc"] li:has(> a[href^="authoring/contents/colophon"]) { display: none; }
 /* 章番号・節番号（ドットリーダーは付けない。Re:VIEW 版と同じ） */
 nav[role="doc-toc"] > ol > li > a[href^="authoring/contents/chapter"]::before {
@@ -313,7 +315,7 @@ nav[role="doc-toc"] > ol > li:has(> a[href^="authoring/contents/appendix"]) > ol
 }
 
 /* ---------- 表紙・大扉・奥付 ---------- */
-:root.titlepage body, :root.colophon body { page: bare; }
+:root.titlepage body, :root.colophon body, :root.feedback body { page: bare; }
 div.titlepage { text-align: center; padding-top: 50mm; }
 div.titlepage p { text-indent: 0; }
 .book-title { font-family: var(--font-head); font-weight: 700; font-size: 24pt; line-height: 1.3; }
@@ -327,6 +329,32 @@ div.colophon p { text-indent: 0; }
 div.colophon table { margin: 0; font-size: 8.5pt; }
 div.colophon th, div.colophon td { border: none; padding: 0.5mm 4mm 0.5mm 0; }
 .rights { margin-top: 3mm; font-size: 8.5pt; }
+
+/* あとがきは右ページに送らず、おわりにの次のページから始める（白ページを作らない） */
+:root.postscript h1 { break-before: page; }
+
+/* 感想のお願い（奥付の前の右ページ） */
+:root.feedback body { break-before: right; }
+div.feedback { margin: 18mm 6mm 0; padding: 12mm 8mm 14mm; border: 0.6pt solid var(--rule); text-align: center; font-family: var(--font-head); }
+div.feedback p { text-indent: 0; }
+.feedback-note { display: inline-block; font-size: 8pt; padding: 1mm 6mm; border: 0.4pt solid var(--rule); border-radius: 3mm; }
+.feedback-title { font-size: 19pt; line-height: 1.5; margin-top: 9mm; }
+.feedback-label { font-size: 7pt; margin-top: 10mm; }
+.feedback-tag { font-size: 16pt; font-weight: 700; margin: 2mm 4mm 0; padding: 5mm 0; border: 0.8pt solid var(--rule); }
+.feedback-text { font-size: 7.5pt; line-height: 2; margin-top: 7mm; }
+.feedback-account { font-size: 8pt; margin-top: 8mm; }
+
+/* 著者紹介（奥付と同じページの上に置く） */
+div.author-profile { padding-top: 8mm; }
+div.author-profile p { text-indent: 0; }
+.profile-head { font-family: var(--font-head); font-weight: 700; font-size: 11pt; padding-bottom: 2mm; border-bottom: 0.6pt solid var(--rule); margin-bottom: 4mm; }
+.profile-body { display: flex; gap: 6mm; align-items: flex-start; }
+.profile-text { flex: 1; font-size: 8.5pt; line-height: 1.7; }
+.profile-text p + p { margin-top: 1.5mm; }
+.profile-name { font-family: var(--font-head); font-weight: 700; font-size: 10pt; margin-bottom: 1.5mm; }
+.profile-qr { width: 26mm; text-align: center; }
+.profile-qr img { display: block; width: 24mm; height: 24mm; margin: 0 auto; image-rendering: pixelated; }
+.profile-qr p { font-family: var(--font-head); font-size: 6pt; line-height: 1.4; margin-top: 1mm; }
 
 /* ==========================================================
  * 紙面の見直し（2026-12-06 の案）。上の決まりを、ここで上書きする。
@@ -437,7 +465,6 @@ h2 { font-size: 12.5pt; margin-top: calc(var(--lh) * 1.75); }
 /* ---------- 目次（2026-12-06 に著者が「これで良さそう」と決めた形）：
    CONTENTS の札、章の札、点のリーダー。ここだけ表紙の帯のピンクを使う。
    印刷用（1色刷り）は print.css で --accent を灰色に替える ---------- */
-:root:has(nav[role="doc-toc"]) h1::before,
 nav[role="doc-toc"] > h2::before {
   content: "CONTENTS";
   display: block;
