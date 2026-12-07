@@ -37,6 +37,7 @@ module.exports = {
     { rel: 'cover' },
     'authoring/contents/titlepage.md',
     'authoring/contents/preface.md',
+    'authoring/contents/about.md',       // この本について（想定する読者・ゴール・特徴・免責事項。2026-12-07）
     { rel: 'contents' },
     'authoring/contents/chapter01.md',
     'authoring/contents/chapter02.md',   // 第2章 サウナは我慢大会ではない（2026-12-05 採用）

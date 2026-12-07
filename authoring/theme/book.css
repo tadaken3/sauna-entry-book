@@ -330,6 +330,9 @@ div.colophon table { margin: 0; font-size: 8.5pt; }
 div.colophon th, div.colophon td { border: none; padding: 0.5mm 4mm 0.5mm 0; }
 .rights { margin-top: 3mm; font-size: 8.5pt; }
 
+/* 節を次のページから始める（「この本について」の免責事項を、ページをまたがせずに1ページに収める） */
+h2.newpage, section.newpage, section:has(> h2.newpage) { break-before: page; }
+
 /* あとがきは右ページに送らず、おわりにの次のページから始める（白ページを作らない） */
 :root.postscript h1 { break-before: page; }
 
