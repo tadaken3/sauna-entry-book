@@ -16,7 +16,7 @@
 
 <!-- 2026-12-07 著者がサウナイキタイのアプリの画面を2枚貼った（ホームと検索条件）。ホームは、ほかの利用者の名前が出るアドベントカレンダーより上だけを使った -->
 <figure>
-  <img src="../images/chapter06/sauna-ikitai-app.jpg" alt="左はホームの画面で、サウナを探すボタンと地図から探すボタンがある。右は検索の条件で、施設タイプが並ぶ" style="display: block; margin: 0 auto; width: 84%; height: auto; max-height: none;" />
+  <img src="../images/chapter06/sauna-ikitai-app.jpg" alt="左はホームの画面で、サウナを探すボタンと地図から探すボタンがある。右は検索の条件で、施設タイプが並ぶ" style="display: block; margin: 0 auto; width: 44%; height: auto; max-height: none;" />
   <figcaption>サウナイキタイのアプリ。左がホーム、右が検索条件の画面</figcaption>
 </figure>
 
