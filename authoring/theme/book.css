@@ -320,7 +320,9 @@ div.titlepage { text-align: center; padding-top: 50mm; }
 div.titlepage p { text-indent: 0; }
 .book-title { font-family: var(--font-head); font-weight: 700; font-size: 24pt; line-height: 1.3; }
 .book-subtitle { font-family: var(--font-head); font-size: 12pt; margin-top: 6mm; }
-.book-author { font-size: 11pt; margin-top: 40mm; }
+.book-author { font-family: var(--font-head); font-weight: 700; font-size: 12pt; margin-top: 62mm; }
+.book-author-label { display: inline-block; font-size: 9pt; font-weight: 400; padding: 0 2mm; margin-right: 3mm; background: #e6e6e6; border-radius: 1mm; vertical-align: 0.1em; }
+.book-edition { font-family: var(--font-head); font-size: 9pt; margin-top: 8mm; }
 
 :root.colophon body { break-before: left; }
 div.colophon { position: absolute; bottom: 0; left: 0; right: 0; }
