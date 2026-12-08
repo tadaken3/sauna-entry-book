@@ -320,7 +320,9 @@ div.titlepage { text-align: center; padding-top: 50mm; }
 div.titlepage p { text-indent: 0; }
 .book-title { font-family: var(--font-head); font-weight: 700; font-size: 24pt; line-height: 1.3; }
 .book-subtitle { font-family: var(--font-head); font-size: 12pt; margin-top: 6mm; }
-.book-author { font-size: 11pt; margin-top: 40mm; }
+.book-author { font-family: var(--font-head); font-weight: 700; font-size: 12pt; margin-top: 62mm; }
+.book-author-label { display: inline-block; font-size: 9pt; font-weight: 400; padding: 0 2mm; margin-right: 3mm; background: #e6e6e6; border-radius: 1mm; vertical-align: 0.1em; }
+.book-edition { font-family: var(--font-head); font-size: 9pt; margin-top: 8mm; }
 
 :root.colophon body { break-before: left; }
 div.colophon { position: absolute; bottom: 0; left: 0; right: 0; }
@@ -329,6 +331,9 @@ div.colophon p { text-indent: 0; }
 div.colophon table { margin: 0; font-size: 8.5pt; }
 div.colophon th, div.colophon td { border: none; padding: 0.5mm 4mm 0.5mm 0; }
 .rights { margin-top: 3mm; font-size: 8.5pt; }
+
+/* 節を次のページから始める（「この本について」の免責事項を、ページをまたがせずに1ページに収める） */
+h2.newpage, section.newpage, section:has(> h2.newpage) { break-before: page; }
 
 /* あとがきは右ページに送らず、おわりにの次のページから始める（白ページを作らない） */
 :root.postscript h1 { break-before: page; }
@@ -554,3 +559,8 @@ div.column > p.column-title::before {
 div.column > p.placeholder { color: #777; }
 div.column figure { margin: 4mm 0; }
 div.column strong { font-weight: 700; }
+/* コラムの中の表と出典の行 */
+div.column table { width: 100%; margin: 3mm 0; font-size: 7.8pt; line-height: 12pt; }
+div.column th, div.column td { padding: 1mm 1.5mm; }
+div.column th:nth-child(-n+3), div.column td:nth-child(-n+3) { white-space: nowrap; }
+div.column > p.column-source { text-indent: 0; margin-top: 3mm; font-size: 7pt; line-height: 11pt; color: #555; }
