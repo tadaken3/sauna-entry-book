@@ -559,3 +559,8 @@ div.column > p.column-title::before {
 div.column > p.placeholder { color: #777; }
 div.column figure { margin: 4mm 0; }
 div.column strong { font-weight: 700; }
+/* コラムの中の表と出典の行 */
+div.column table { width: 100%; margin: 3mm 0; font-size: 7.8pt; line-height: 12pt; }
+div.column th, div.column td { padding: 1mm 1.5mm; }
+div.column th:nth-child(-n+3), div.column td:nth-child(-n+3) { white-space: nowrap; }
+div.column > p.column-source { text-indent: 0; margin-top: 3mm; font-size: 7pt; line-height: 11pt; color: #555; }
