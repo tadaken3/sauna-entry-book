@@ -114,3 +114,4 @@
 | I-041 | 体験 | [THE SAUNA ではサウナ室・水風呂の温度、ととのい椅子まで決めて、自分だけの施設を作れる](ideas/I-041-THE-SAUNA-ではサウナ室・水風呂の温度-ととのい椅子.md) | 2026-12-08 | 候補 | — | 使えそうな場所: 第7章（『THE SAUNA』の章）の、ゲームの紹介 |
 | T-029 | トーク | [THE SAUNA（施設のこだわりと、自分のサウナを作れるゲームにした理由）](talks/dumps/2026-12-08-THE-SAUNA-1.md) | 2026-12-08 | 処理済み | — | I-040・I-041 を登録、I-005・I-039 に追記。例の施設をサ活（P-022）で照合。誤変換1件を `talks/misrecognitions.md` に、要確認2件を `to-confirm.md` に足した |
 | P-026 | 一次資料 | 著者のスライド「まず、AI駆動開発に慣れる」（画像 `data/slide-ai-driven-first-app-2025.png`。メモは `data/pomodoro-timer-sources-2026-12-08.md`） | 2026-12-08 | 候補 | — | 2025年。初回コミット3月20日 → 初回リリース3月22日（開発3日間）。アイコンは「超集中タイマー」。「開発者としての自信を一気に引き上げ」 |
+| P-027 | 一次資料 | [GitHub tadaken3/pyxel-proto](https://github.com/tadaken3/pyxel-proto)（『THE SAUNA』のリポジトリ。develop ブランチ） | 2026-12-09 | 採用 | chapter07.md | 著者「ゲームの仕様はこのリポジトリで確認して」。2026-12-06 の版の仕様（docs/sauna_inc_design.md の早見、store/metadata、text_ja.py）とストア用スクリーンショット3枚を第7章に使った。main は 2026-12-04 の旧版（SAUNA Inc.）なので使わない |
