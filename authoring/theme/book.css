@@ -335,8 +335,9 @@ div.colophon th, div.colophon td { border: none; padding: 0.5mm 4mm 0.5mm 0; }
 /* 節を次のページから始める（「この本について」の免責事項を、ページをまたがせずに1ページに収める） */
 h2.newpage, section.newpage, section:has(> h2.newpage) { break-before: page; }
 
-/* あとがきは右ページに送らず、おわりにの次のページから始める（白ページを作らない） */
-:root.postscript h1 { break-before: page; }
+/* 「この本について」と「おわりに」は右ページに送らず、前の原稿の次のページから始める（白ページを作らない。2026-12-12）。
+   右ページから始めるのは、はじめにと各章だけ */
+:root.flow h1 { break-before: page; }
 
 /* 感想のお願い（奥付の前の右ページ） */
 :root.feedback body { break-before: right; }
