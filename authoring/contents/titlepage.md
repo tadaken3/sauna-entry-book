@@ -8,5 +8,5 @@ class: titlepage
 <p class="book-title">サウナ駆動開発</p>
 <p class="book-subtitle">エンジニアのためのサウナ入門</p>
 <p class="book-author"><span class="book-author-label">著</span>Ken.T</p>
-<p class="book-edition">TODO: 発行日 版　Ken.T 発行</p>
+<p class="book-edition">TODO: 2027年4月◯日 初版　Ken.T 発行</p>
 </div>
