@@ -46,8 +46,7 @@ module.exports = {
     'authoring/contents/chapter05.md',   // 第5章 ホームサウナを決める（2026-12-06 下書き）
     'authoring/contents/chapter06.md',   // 第6章 わざわざ行く一軒（2026-12-06 下書き）
     'authoring/contents/chapter07.md',   // 第7章 17年越しの「いつか」（2026-12-09 下書き。章題は著者が決めた）
-    'authoring/contents/conclusion.md',  // おわりに（2026-12-06 欄だけ用意。本文はまだ）
-    'authoring/contents/postscript.md',  // あとがき（2026-12-06 欄だけ用意。本文はまだ）
+    'authoring/contents/conclusion.md',  // おわりに（2026-12-12 下書き。あとがきは置かないことにした）
     'authoring/contents/feedback.md',    // 感想のお願い（#サウナ駆動開発）。奥付の前
     'authoring/contents/colophon.md',
   ],
