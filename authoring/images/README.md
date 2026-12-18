@@ -80,9 +80,9 @@ TODO: 印刷所が決まったら、その指定に合わせて確定する。
 
 **ファイルを置く前に `//image` を書くとビルドが落ちる**。画像を用意してから記法を書くこと。原稿には `#@#` コメントで挿入位置と記法を用意してある。
 
-## 奥付の QR コード
+## QR コード
 
-`authoring/images/colophon/profile-qr.svg` は、著者のプロフィールページ https://tadaken3.github.io/apps/ の QR コード（2026-12-06 作成）。URL を変えるときは作り直す。
+`authoring/images/colophon/profile-qr.svg` は、著者のプロフィールページ https://tadaken3.github.io/apps/ の QR コード（2026-12-06 作成）。URL を変えるときは作り直す。`authoring/images/chapter07/the-sauna-qr.svg` は、App Store の『THE SAUNA』のページ https://apps.apple.com/jp/app/id6840727844 の QR コード（2026-12-18 作成。同じ作り方で、URL と保存先を替える）。
 
 ```bash
 pip install segno

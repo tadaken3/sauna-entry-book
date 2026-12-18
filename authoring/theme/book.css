@@ -362,6 +362,10 @@ div.author-profile p { text-indent: 0; }
 .profile-qr img { display: block; width: 24mm; height: 24mm; margin: 0 auto; image-rendering: pixelated; }
 .profile-qr p { font-family: var(--font-head); font-size: 6pt; line-height: 1.4; margin-top: 1mm; }
 
+/* アプリの入手先の QR（第7章の最後） */
+p.app-qr { float: right; width: 24mm; margin: 1mm 0 0 5mm; text-indent: 0; text-align: center; font-family: var(--font-head); font-size: 6.5pt; line-height: 1.5; }
+p.app-qr img { width: 22mm; height: 22mm; image-rendering: pixelated; }
+
 /* ==========================================================
  * 紙面の見直し（2026-12-06 の案）。上の決まりを、ここで上書きする。
  * やめるときは、この区切りから下を消せば元に戻る。

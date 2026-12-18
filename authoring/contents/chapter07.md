@@ -69,11 +69,12 @@
 
 <figure>
   <img src="../images/chapter07/shop.png" alt="夜のビルの上にあるサウナを、斜め上から見下ろしたドット絵。サウナ室に90℃、水風呂に16℃の札があり、客が並んでいる" style="display: block; margin: 0 auto; width: 92%; height: auto; max-height: none;" />
-  <figcaption>「THE SAUNA」の店の画面（開発中）</figcaption>
+  <figcaption>「THE SAUNA」の店の画面（配信前の版）</figcaption>
 </figure>
 
 <!-- 作り始めた時期と原型の3日：T-004、スライド P-007 -->
-作り始めたのは2026年11月の終わりで、原型は3日でできました[^deck]。超集中タイマーと同じ3日です。いまは TestFlight でベータ版を配っていて、App Store での公開も準備しています（2026年12月時点）。
+<!-- 2026-12-18 著者「the saunaがApp Storeの審査に通りました。23日に配信予定です」。本が出る2027年4月の読者に向けて、配信を始めた形で書いた。23日に実際に配信されたかは、著者に確かめる（to-confirm.md） -->
+作り始めたのは2026年11月の終わりで、原型は3日でできました[^deck]。超集中タイマーと同じ3日です。12月には App Store の審査を通り、23日に配信を始めました。
 
 <!-- 仕様：docs/sauna_inc_design.md「いまの仕様（早見）」、store/metadata/ja の説明文、text_ja.py（椅子は ととのい椅子・インフィニティ・寝ころび、水風呂の深さは ふつう・深い・浅め） -->
 サウナ室の木は杉・ヒノキ・ケロから選び、ストーブは電気・ガス・薪・大型ストーンの4種類です。水風呂は深さやかけ流しまで決められ、外気浴[^gaiki]にはととのい椅子かインフィニティチェアを置けます。
@@ -110,7 +111,9 @@
 
 ## 2009年のボクへ <span class="sub" data-t="17年かかったゲーム"></span>
 
-<!-- 頒布の時点で App Store に出ているかを、頒布の前に著者に確かめて書き換える（to-confirm.md）。TestFlight の参加方法（QR コードか URL か）も著者と決める。pyxel-proto の store/ に App Store 用の説明文とスクリーンショットが用意されている（2026-12-06） -->
+<!-- 2026-12-18 著者が App Store の URL（https://apps.apple.com/jp/app/id6840727844）を送ってくれたので、章の最後に QR を置いた（images/chapter07/the-sauna-qr.svg。作り方は authoring/images/README.md）。配信は12月23日の予定で、それまではページを開けない場合がある。締めの文の下に置くと QR だけ次のページへ送られて全体が66ページになるので、節の文の右に回り込ませた -->
+<p class="app-qr"><img src="../images/chapter07/the-sauna-qr.svg" width="91" height="91" alt="App Store の「THE SAUNA」のページの QR コード" /><br>App Store<br>「THE SAUNA」</p>
+
 冒頭で、もう一人迎えたいボクがいると書きました。2009年に、公開しないままのモグラ叩きを作ったボクです。17年かかって、ボクのゲームがやっと世の中に出ていきます！
 
 次にサウナへ行ったら、その店のこだわりを探してみてください。自分ならどうするか。その答えを、ボクはゲームの中で待っています。
