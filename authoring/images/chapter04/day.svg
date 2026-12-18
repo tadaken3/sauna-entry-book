@@ -25,13 +25,13 @@
     <text x="104" y="60" font-size="22" font-weight="700">入館</text>
     <text x="104" y="90" font-size="17">10:30ごろに着く</text>
     <text x="330" y="60" font-size="22" font-weight="700">午前のサウナ</text>
-    <text x="330" y="90" font-size="17">お風呂のあと3セット</text>
+    <text x="330" y="90" font-size="17">お風呂のあとに</text>
     <text x="556" y="60" font-size="22" font-weight="700">昼ご飯</text>
     <text x="556" y="90" font-size="17">けいちゃん定食</text>
     <text x="556" y="220" font-size="22" font-weight="700">開発</text>
     <text x="556" y="250" font-size="17">パソコンで個人開発</text>
     <text x="330" y="220" font-size="22" font-weight="700">夕方のサウナ</text>
-    <text x="330" y="250" font-size="17">もう一度3セット</text>
+    <text x="330" y="250" font-size="17">帰る前にもう一度</text>
     <text x="104" y="233" font-size="22" font-weight="700">帰る</text>
   </g>
 </svg>

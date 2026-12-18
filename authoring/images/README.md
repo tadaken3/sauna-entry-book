@@ -23,7 +23,10 @@ authoring/images/chapter08/moku.jpg
 - 電子版のゲラ（`npm run build`）には、先頭のページとして入る
 - 印刷用のゲラ（`npm run build:print`）には入らない。表紙は本文とは別のデータで入稿するため（`vivliostyle.print.config.js`）
 
-現状は仮版（Canvaで作成、1410×2000px）。差し替えるときはファイルを置き換えて、
+2026-12-18 に著者が作り直した版に差し替えた（Canvaで作成、1410×2000px。左上は「SAUNA DRIVEN DEVELOPMENT」、帯は「サウナは脳のガベージコレクションだ」）。
+裏表紙は `authoring/images/back-cover.png`（同じ日に著者が作成、1410×2000px）。電子版のゲラの最後のページに入る（`authoring/contents/backcover.md`）。印刷用のゲラには入らない。
+入稿用には解像度が足りない（A5 を 350dpi・塗り足し3mm で作ると 2122×2976px）ので、入稿のときは Canva から印刷用に書き出す。
+差し替えるときはファイルを置き換えて、
 拡張子が変わるなら `authoring/vivliostyle.config.js` の `cover.src` も合わせる。
 
 入稿用データを作るときの解像度に注意する。仮版の1410×2000pxはA5判の原寸で約240dpiで、
@@ -80,9 +83,9 @@ TODO: 印刷所が決まったら、その指定に合わせて確定する。
 
 **ファイルを置く前に `//image` を書くとビルドが落ちる**。画像を用意してから記法を書くこと。原稿には `#@#` コメントで挿入位置と記法を用意してある。
 
-## 奥付の QR コード
+## QR コード
 
-`authoring/images/colophon/profile-qr.svg` は、著者のプロフィールページ https://tadaken3.github.io/apps/ の QR コード（2026-12-06 作成）。URL を変えるときは作り直す。
+`authoring/images/colophon/profile-qr.svg` は、著者のプロフィールページ https://tadaken3.github.io/apps/ の QR コード（2026-12-06 作成）。URL を変えるときは作り直す。`authoring/images/chapter07/the-sauna-qr.svg` は、App Store の『THE SAUNA』のページ https://apps.apple.com/jp/app/id6840727844 の QR コード（2026-12-18 作成。同じ作り方で、URL と保存先を替える）。
 
 ```bash
 pip install segno
