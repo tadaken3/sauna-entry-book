@@ -49,5 +49,6 @@ module.exports = {
     'authoring/contents/conclusion.md',  // おわりに（2026-12-12 下書き。あとがきは置かないことにした）
     'authoring/contents/feedback.md',    // 感想のお願い（#サウナ駆動開発）。奥付の前
     'authoring/contents/colophon.md',
+    'authoring/contents/backcover.md',   // 裏表紙（電子版だけ。印刷用は vivliostyle.print.config.js で外す。2026-12-18）
   ],
 };

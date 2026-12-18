@@ -24,7 +24,7 @@ authoring/images/chapter08/moku.jpg
 - 印刷用のゲラ（`npm run build:print`）には入らない。表紙は本文とは別のデータで入稿するため（`vivliostyle.print.config.js`）
 
 2026-12-18 に著者が作り直した版に差し替えた（Canvaで作成、1410×2000px。左上は「SAUNA DRIVEN DEVELOPMENT」、帯は「サウナは脳のガベージコレクションだ」）。
-裏表紙は `authoring/images/back-cover.png`（同じ日に著者が作成、1410×2000px）。どのゲラにもまだ入れていない。
+裏表紙は `authoring/images/back-cover.png`（同じ日に著者が作成、1410×2000px）。電子版のゲラの最後のページに入る（`authoring/contents/backcover.md`）。印刷用のゲラには入らない。
 入稿用には解像度が足りない（A5 を 350dpi・塗り足し3mm で作ると 2122×2976px）ので、入稿のときは Canva から印刷用に書き出す。
 差し替えるときはファイルを置き換えて、
 拡張子が変わるなら `authoring/vivliostyle.config.js` の `cover.src` も合わせる。
